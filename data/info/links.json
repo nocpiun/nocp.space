@@ -160,5 +160,11 @@
         "description": "Stay curious.",
         "url": "https://jov3.cloud",
         "avatar": "https://jov3.cloud/favicon.svg"
+    },
+    {
+        "name": "Irsi 的站点",
+        "description": "喵呜~ 欢迎来到 Irsi 的网站喵",
+        "url": "https://blog.ziqic.cn",
+        "avatar": "https://ziqic.cn/assets/img/Avatar.png"
     }
 ]

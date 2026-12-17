@@ -140,6 +140,17 @@
   },
   "overrides": [
     {
+      "files": ["lib/services/user/**/*", "lib/services/comment/**/*"],
+      "rules": {
+        "no-restricted-imports": ["error", {
+          "patterns": [{
+            "regex": "(^|/)auth(/|$|\\.)",
+            "message": "Keep authentication in the caller. Pass the authenticated user to the service."
+          }]
+        }]
+      }
+    },
+    {
       "files": ["**/*.ts", "**/*.tsx", "**/*.mts", "**/*.cts"],
       "rules": {
         "constructor-super": "off",

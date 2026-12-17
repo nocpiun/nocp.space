@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { Gitalk } from "@aifire/gitalk";
 
+// TODO: Render homepage and links via the server-side comment service once the new editor is ready.
 export function GitalkComments({
   issue
 }: {

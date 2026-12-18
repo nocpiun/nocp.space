@@ -28,12 +28,13 @@ const dateFormat = new Intl.DateTimeFormat("zh-CN", {
   timeZone: "Asia/Shanghai"
 });
 
-function CommentEditor({ thread, userId, replyTo, editing, onClose }: {
+function CommentEditor({ thread, userId, replyTo, editing, onClose, onPendingChange }: {
   thread: string
   userId: number
   replyTo?: Comment
   editing?: Comment
   onClose?: () => void
+  onPendingChange?: (pending: boolean) => void
 }) {
   const { trigger: save, isMutating: pending, error } = useSaveComment(thread, userId, editing?.id);
   const [content, setContent] = useState(editing?.content ?? "");
@@ -53,17 +54,23 @@ function CommentEditor({ thread, userId, replyTo, editing, onClose }: {
   const overLimit = length > maxCommentLength;
   const canSubmit = !pending && length > 0 && !overLimit;
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     if(!canSubmit) return;
 
     const payload = { content: text, replyTo: replyTo?.id };
 
-    save(payload, {
-      onSuccess() {
-        setContent("");
-        onClose?.();
-      }
-    });
+    onPendingChange?.(true);
+
+    try {
+      await save(payload, {
+        onSuccess() {
+          setContent("");
+          onClose?.();
+        }
+      });
+    } finally {
+      onPendingChange?.(false);
+    }
   };
 
   return (
@@ -121,6 +128,7 @@ function CommentItem({ comment, user }: {
 }) {
   const { trigger, isMutating: pending, error } = useCommentAction(comment, user?.id);
   const [action, setAction] = useState<"reply" | "edit" | null>(null);
+  const [replyPending, setReplyPending] = useState(false);
   const own = user?.id === comment.author.id;
   const replies = comment.replies?.items ?? [];
 
@@ -194,6 +202,7 @@ function CommentItem({ comment, user }: {
               <Button
                 variant="ghost"
                 size="icon-sm"
+                disabled={replyPending}
                 onClick={() => setAction(action === "reply" ? null : "reply")}>
                 <Reply />
               </Button>
@@ -201,6 +210,7 @@ function CommentItem({ comment, user }: {
                 <Button
                   variant="ghost"
                   size="icon-sm"
+                  disabled={replyPending}
                   onClick={() => setAction("edit")}>
                   <Pen />
                 </Button>
@@ -215,7 +225,7 @@ function CommentItem({ comment, user }: {
                       : "删除后无法恢复。"
                   }
                   onAction={() => trigger("delete")}>
-                  <Button variant="ghost" size="icon-sm" disabled={pending}>
+                  <Button variant="ghost" size="icon-sm" disabled={pending || replyPending}>
                     <Trash />
                   </Button>
                 </AlertBox>
@@ -229,6 +239,7 @@ function CommentItem({ comment, user }: {
             thread={comment.thread}
             userId={user.id}
             replyTo={comment}
+            onPendingChange={setReplyPending}
             onClose={() => setAction(null)}/>
         )}
 

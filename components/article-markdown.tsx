@@ -30,10 +30,9 @@ function renderFormulas(content: string) {
   });
 }
 
-export function ArticleMarkdown({ wrapper, children, enableKatex = true }: {
+export function ArticleMarkdown({ wrapper, children }: {
   wrapper?: boolean
   children: string
-  enableKatex?: boolean
 }) {
   useEffect(() => {
     hljs.unregisterLanguage("bash");
@@ -45,8 +44,8 @@ export function ArticleMarkdown({ wrapper, children, enableKatex = true }: {
   }, []);
 
   return (
-    <MarkdownRenderer wrapper={wrapper} untrustedSource={false}>
-      {enableKatex ? transformOutsideCode(children, renderFormulas) : children}
+    <MarkdownRenderer wrapper={wrapper}>
+      {transformOutsideCode(children, renderFormulas)}
     </MarkdownRenderer>
   );
 }

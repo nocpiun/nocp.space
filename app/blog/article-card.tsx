@@ -1,6 +1,6 @@
 import type { Post } from "@/lib/blog";
 import Link from "next/link";
-import { ArticleMarkdown } from "@/components/article-markdown";
+import { MarkdownRenderer } from "@/components/markdown-renderer";
 import { Button } from "@/components/ui/button";
 import { formatDate } from "@/lib/utils";
 
@@ -21,7 +21,7 @@ export function ArticleCard(post: Post) {
         </span>
       </div>
       <div className="*:text-secondary-foreground *:text-[11pt] *:max-sm:whitespace-normal *:max-sm:break-words">
-        <ArticleMarkdown enableKatex={false}>{post.excerpt as string}</ArticleMarkdown>
+        <MarkdownRenderer>{post.excerpt ?? ""}</MarkdownRenderer>
       </div>
     </div>
   );

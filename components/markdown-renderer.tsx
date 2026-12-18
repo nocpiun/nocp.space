@@ -46,10 +46,10 @@ function UntrustedLink({ href, children }: React.ComponentProps<"a">) {
   return <a href={href} target="_blank" rel="ugc nofollow noopener noreferrer">{children}</a>;
 }
 
-export function MarkdownRenderer({ wrapper, children, untrustedSource }: {
+export function MarkdownRenderer({ wrapper, children, untrustedSource = false }: {
   wrapper?: boolean
   children: string
-  untrustedSource: boolean
+  untrustedSource?: boolean
 }) {
   const id = useId();
   const content = untrustedSource && children.includes("<")

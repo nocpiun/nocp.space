@@ -39,7 +39,7 @@ function findCodeRanges(content: string) {
     const [raw, line] = match;
     const start = match.index;
     const marker = readFence(line);
-    const indented: boolean = canIndent && /^(?: {4}|\t)/.test(line);
+    const indented = canIndent && /^(?: {4}|\t)/.test(line);
 
     if(fence || marker || indented) {
       if(!fence) {
@@ -50,16 +50,22 @@ function findCodeRanges(content: string) {
 
       ranges.push({ start, end: start + raw.length });
       backticks.clear();
-      canIndent = indented;
+      // An indented block can continue or start right after a closing fence.
+      canIndent = !fence;
       continue;
     }
 
-    // Inline code can span soft line breaks, but not blank lines.
-    canIndent = /^[ \t]*$/.test(line);
-    if(canIndent) {
+    // Blank lines and Setext heading underlines end the previous block.
+    if(/^[ \t]*$/.test(line) || /^ {0,3}(?:={3,}|-{3,})[ \t]*$/.test(line)) {
       backticks.clear();
+      canIndent = true;
       continue;
     }
+
+    // ATX headings may contain inline code, but spans cannot cross a heading.
+    const heading = /^ {0,3}#/.test(line);
+    canIndent = heading;
+    if(heading) backticks.clear();
 
     // Pair equal-length runs in one pass, even when the first opener has no match.
     for(const run of line.matchAll(/`+/g)) {
@@ -81,6 +87,8 @@ function findCodeRanges(content: string) {
       backticks.set(length, opening);
       ranges.push(opening);
     }
+
+    if(heading) backticks.clear();
   }
 
   return ranges;

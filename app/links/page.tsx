@@ -45,7 +45,7 @@ export default function Links() {
         </Link>
       </Button>
 
-      <Comments thread="links" />
+      <Comments thread="links"/>
     </Page>
   );
 }

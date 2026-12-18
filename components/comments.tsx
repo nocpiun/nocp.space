@@ -15,7 +15,7 @@ export function Comments({ thread }: {
       <Suspense
         key={thread}
         fallback={<Spinner className="mt-4 mx-auto"/>}>
-        <CommentsContent thread={thread} />
+        <CommentsContent thread={thread}/>
       </Suspense>
     </section>
   );

@@ -57,7 +57,7 @@ export default async function Note({
         </Markdown>
       </div>
 
-      <Comments thread={`note:${slug}`} />
+      <Comments thread={`note:${slug}`}/>
     </div>
   );
 }

@@ -73,7 +73,7 @@ export default async function Article({
         </Markdown>
       </div>
 
-      <Comments thread={`post:${slug}`} />
+      <Comments thread={`post:${slug}`}/>
     </div>
   );
 }

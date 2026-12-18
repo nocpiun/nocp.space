@@ -1,7 +1,10 @@
+import { waitUntil } from "cloudflare:workers";
+import { siteUrl } from "@nocp/shared";
 import * as authService from "@/lib/services/auth";
 import * as commentService from "@/lib/services/comment";
 import type { CreateCommentPayload, GetCommentsPayload } from "@/lib/services/dto";
 import { invalidParams } from "@/lib/services/errors";
+import { sendCommentNotification } from "@/lib/services/mail";
 import { checkUserLimit } from "@/lib/services/rate-limit";
 import { handle, getRequestBody } from "../http";
 
@@ -54,8 +57,17 @@ export function POST(req: Request) {
     await checkUserLimit(user.id, "create");
 
     const payload = await getRequestBody<CreateCommentPayload>(req);
-    const id = await commentService.createComment(user, payload);
+    const comment = await commentService.createComment(user, payload);
 
-    return Response.json({ id }, { status: 201 });
+    // Local previews can run a production build with real credentials.
+    if(
+      import.meta.env.PROD
+      && !user.isAdmin
+      && new URL(req.url).origin === siteUrl
+    ) {
+      waitUntil(sendCommentNotification(comment));
+    }
+
+    return Response.json({ id: comment.id }, { status: 201 });
   });
 }

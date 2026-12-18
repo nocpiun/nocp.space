@@ -20,6 +20,8 @@ export default defineConfig(({ mode }) => ({
       GITHUB_CLIENT_SECRET: bindings.secret(),
       COMMENT_SESSION_SECRET: bindings.secret(),
       COMMENT_ADMIN_ID: bindings.secret(),
+      GMAIL_USER: bindings.secret(),
+      GMAIL_APP_PASSWORD: bindings.secret(),
       READ_LIMIT: bindings.rateLimit({ namespace: "1001", simple: { limit: 120, period: 60 } }),
       WRITE_LIMIT: bindings.rateLimit({ namespace: "1002", simple: { limit: 30, period: 60 } }),
       ACTION_LIMIT: bindings.rateLimit({ namespace: "1003", simple: { limit: 10, period: 60 } }),

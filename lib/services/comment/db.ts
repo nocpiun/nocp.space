@@ -103,10 +103,10 @@ export function insertComment(thread: string, userId: number, content: string, t
           WHERE user_id = ?2 AND thread = ?1 AND reply_to IS coalesce(t.reply_to, t.id)
             AND content = ?3 AND created_at > unixepoch() - 60
         )
-      RETURNING id
+      RETURNING id, created_at
     `)
     .bind(thread, userId, content, targetId)
-    .first<number>("id")
+    .first<Pick<CommentRow, "id" | "created_at">>()
   );
 }
 

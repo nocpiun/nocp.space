@@ -147,7 +147,7 @@ function CommentItem({ comment, user }: {
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-y-0.5">
           <a
             href={`https://github.com/${comment.author.username}`}
-            className="w-fit pr-2 text-foreground font-semibold! wrap-anywhere max-sm:truncate"
+            className="w-fit max-w-full pr-2 text-foreground font-semibold! wrap-anywhere max-sm:truncate"
             target="_blank">
             {comment.author.nickname || comment.author.username}
           </a>

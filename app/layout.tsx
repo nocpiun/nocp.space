@@ -6,9 +6,7 @@ import { Footer } from "@/components/footer";
 import { siteName, siteDescription, siteKeywords } from "@nocp/shared";
 import { cn } from "@/lib/utils";
 
-import "@aifire/gitalk/style.css";
 import "./globals.css";
-import "./gitalk.css";
 import { googleSansCode, notoSansSC, notoSerifSC } from "@/lib/fonts";
 
 export const metadata: Metadata = {
@@ -32,7 +30,7 @@ export default function RootLayout({
     <html lang="zh-cn" suppressHydrationWarning>
       <head>
         <link rel="alternate" type="application/atom+xml" title="NBlog Atom Feed" href="https://nocp.space/rss/feed.xml"/>
-        <link rel="alternate" type="application/feed+json" title="NBlog JSON Feed" href="https://nocp.space/rss/feed.json" />
+        <link rel="alternate" type="application/feed+json" title="NBlog JSON Feed" href="https://nocp.space/rss/feed.json"/>
 
         {/* Google Analytics */}
         <Script async src="https://www.googletagmanager.com/gtag/js?id=G-4ZYGQ03SMX"/>

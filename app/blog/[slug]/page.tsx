@@ -4,7 +4,8 @@ import { Bot } from "lucide-react";
 import { blogName, siteKeywords } from "@nocp/shared";
 import { getArticle } from "@/lib/blog";
 import { formatDate } from "@/lib/utils";
-import { Markdown } from "@/components/markdown";
+import { Comments } from "@/components/comments";
+import { ArticleMarkdown } from "@/components/article-markdown";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 export async function generateMetadata({
@@ -67,10 +68,12 @@ export default async function Article({
         )}
       </div>
       <div className="md:px-4">
-        <Markdown wrapper>
+        <ArticleMarkdown wrapper>
           {article.content}
-        </Markdown>
+        </ArticleMarkdown>
       </div>
+
+      <Comments thread={`post:${slug}`}/>
     </div>
   );
 }

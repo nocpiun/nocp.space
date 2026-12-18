@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { TramFront } from "lucide-react";
+import { Comments } from "@/components/comments";
 import { Page } from "@/components/page";
 import {
   siteName,
@@ -10,7 +11,6 @@ import {
   travellingUrl,
 } from "@nocp/shared";
 import { LinkCard } from "./link-card";
-import { GitalkComments } from "@/components/gitalk-comments";
 import { Button } from "@/components/ui/button";
 
 import links from "@/data/info/links.json";
@@ -45,7 +45,7 @@ export default function Links() {
         </Link>
       </Button>
 
-      <GitalkComments issue={3}/>
+      <Comments thread="links"/>
     </Page>
   );
 }

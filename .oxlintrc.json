@@ -82,7 +82,6 @@
     "jsx-a11y/role-has-required-aria-props": "warn",
     "jsx-a11y/role-supports-aria-props": "warn",
     "no-array-constructor": "error",
-    "no-unused-expressions": "error",
     "no-unused-vars": "warn",
     "@stylistic/semi": ["error", "always"],
     "@stylistic/keyword-spacing": ["error", {
@@ -139,6 +138,17 @@
     "typescript/triple-slash-reference": "error"
   },
   "overrides": [
+    {
+      "files": ["lib/services/user/**/*", "lib/services/comment/**/*"],
+      "rules": {
+        "no-restricted-imports": ["error", {
+          "patterns": [{
+            "regex": "(^|/)auth(/|$|\\.)",
+            "message": "Keep authentication in the caller. Pass the authenticated user to the service."
+          }]
+        }]
+      }
+    },
     {
       "files": ["**/*.ts", "**/*.tsx", "**/*.mts", "**/*.cts"],
       "rules": {

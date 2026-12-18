@@ -20,7 +20,11 @@ export default defineConfig(({ mode }) => {
       env: {
         ASSETS: bindings.assets(),
         DB: bindings.d1({
-          name: "nocp-space-db",
+          name: (
+            mode === "development"
+            ? "nocp-space-db"
+            : undefined
+          ),
           id: (
             mode === "development"
             ? "00000000-0000-4000-8000-000000000001"

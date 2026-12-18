@@ -5,10 +5,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { CommentsClient } from "./comments-client";
 import { Spinner } from "./ui/spinner";
 
-export function Comments({ thread }: {
-  thread: string
-  title?: string
-}) {
+export function Comments({ thread }: { thread: string }) {
   return (
     <section id="comments">
       <h2 className="mb-6 text-2xl font-semibold max-sm:mb-4 max-sm:text-xl">评论</h2>

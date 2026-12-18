@@ -27,7 +27,7 @@ export default function Home() {
       {/* Projects */}
       <ProjectsTable />
 
-      <Comments thread="homepage" title="留言板"/>
+      <Comments thread="homepage"/>
     </div>
   );
 }

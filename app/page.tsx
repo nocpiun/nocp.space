@@ -3,7 +3,6 @@ import { TechStacks } from "./tech-stacks";
 // import { Agent } from "./agent";
 import { OPanel } from "./opanel";
 import { ProjectsTable } from "./projects-table";
-import { GitalkComments } from "@/components/gitalk-comments";
 import Calcium from "./calcium";
 
 export default function Home() {
@@ -27,11 +26,7 @@ export default function Home() {
       {/* Projects */}
       <ProjectsTable />
 
-      {/* Message Board */}
-      <section>
-        <h2 className="text-4xl font-semibold text-center">留言板</h2>
-        <GitalkComments issue={1}/>
-      </section>
+      {/* TODO: Render the "homepage" comment thread here. */}
     </div>
   );
 }

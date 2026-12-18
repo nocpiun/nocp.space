@@ -6,9 +6,7 @@ import { Footer } from "@/components/footer";
 import { siteName, siteDescription, siteKeywords } from "@nocp/shared";
 import { cn } from "@/lib/utils";
 
-import "@aifire/gitalk/style.css";
 import "./globals.css";
-import "./gitalk.css";
 import { googleSansCode, notoSansSC, notoSerifSC } from "@/lib/fonts";
 
 export const metadata: Metadata = {

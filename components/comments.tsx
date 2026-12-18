@@ -1,6 +1,9 @@
 import { Suspense } from "react";
+import { headers } from "next/headers";
 import { getCurrentUser } from "@/lib/services/auth";
 import { getComments } from "@/lib/services/comment";
+import { ServiceError } from "@/lib/services/errors";
+import { checkReadLimit } from "@/lib/services/rate-limit";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { CommentsClient } from "./comments-client";
 import { Spinner } from "./ui/spinner";
@@ -22,6 +25,8 @@ async function CommentsContent({ thread }: {
   thread: string
 }) {
   try {
+    await checkReadLimit(await headers());
+
     const user = await getCurrentUser();
     const comments = await getComments({ thread, userId: user?.id });
 
@@ -32,12 +37,15 @@ async function CommentsContent({ thread }: {
         user={user}
         comments={comments.items}/>
     );
-  } catch {
-    console.error("Failed to load comments", { thread });
+  } catch(error) {
+    const limited = error instanceof ServiceError && error.code === "RATE_LIMITED";
+    if(!limited) console.error("Failed to load comments", { thread });
 
     return (
       <Alert variant="destructive">
-        <AlertDescription>评论加载失败，请稍后刷新页面。</AlertDescription>
+        <AlertDescription>
+          {limited ? "评论加载过于频繁，请稍后再试。" : "评论加载失败，请稍后刷新页面。"}
+        </AlertDescription>
       </Alert>
     );
   }

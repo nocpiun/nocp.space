@@ -16,19 +16,27 @@ async function enforceLimit(binding: LimitBinding, key: string, retryAfter = 60)
   throw rateLimited(retryAfter);
 }
 
-// Limit requests by IP before reading the session. Count OAuth redirects and callbacks separately.
+function getClientIp(headers: Headers) {
+  return headers.get("CF-Connecting-IP") ?? "unknown";
+}
+
+// Server-rendered comments and API reads share the same per-IP quota.
+export function checkReadLimit(headers: Headers) {
+  return enforceLimit("READ_LIMIT", `read:ip:${getClientIp(headers)}`);
+}
+
 export function checkIpLimit(req: Request, action: IpAction) {
-  const ip = req.headers.get("CF-Connecting-IP") ?? "unknown";
+  if(action === "read") return checkReadLimit(req.headers);
 
-  const limits: Record<IpAction, LimitBinding> = {
-    read: "READ_LIMIT",
-    write: "WRITE_LIMIT",
-    login: "ACTION_LIMIT"
-  };
+  const ip = getClientIp(req.headers);
 
-  const scope = action === "login" ? new URL(req.url).pathname : action;
+  // Count OAuth redirects and callbacks separately.
+  if(action === "login") {
+    const path = new URL(req.url).pathname;
+    return enforceLimit("ACTION_LIMIT", `${path}:ip:${ip}`);
+  }
 
-  return enforceLimit(limits[action], `${scope}:ip:${ip}`);
+  return enforceLimit("WRITE_LIMIT", `write:ip:${ip}`);
 }
 
 export async function checkUserLimit(userId: number, action: UserAction) {

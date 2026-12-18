@@ -3,7 +3,7 @@ import { blogName, siteKeywords } from "@nocp/shared";
 import { getNote } from "@/lib/notes";
 import { formatDate } from "@/lib/utils";
 import { Comments } from "@/components/comments";
-import { Markdown } from "@/components/markdown";
+import { ArticleMarkdown } from "@/components/article-markdown";
 import { Badge } from "@/components/ui/badge";
 
 export async function generateMetadata({
@@ -52,9 +52,9 @@ export default async function Note({
         </div>
       </div>
       <div className="md:px-4">
-        <Markdown wrapper>
+        <ArticleMarkdown wrapper>
           {note.content}
-        </Markdown>
+        </ArticleMarkdown>
       </div>
 
       <Comments thread={`note:${slug}`}/>

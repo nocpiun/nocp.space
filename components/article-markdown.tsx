@@ -29,26 +29,23 @@ function renderFormulas(content: string) {
   });
 }
 
-export function Markdown({ wrapper, children, enableKatex = true, untrustedSource = false }: {
+export function ArticleMarkdown({ wrapper, children, enableKatex = true }: {
   wrapper?: boolean
   children: string
   enableKatex?: boolean
-  untrustedSource?: boolean
 }) {
   useEffect(() => {
-    if(untrustedSource) return;
-
     hljs.unregisterLanguage("bash");
     hljs.unregisterLanguage("cmd");
     hljs.registerLanguage("bash", () => bash);
     hljs.registerLanguage("cmd", () => bash);
     hljs.registerLanguage("abc", hljsAbc);
     hljs.highlightAll();
-  }, [untrustedSource]);
+  }, []);
 
   return (
-    <MarkdownRenderer wrapper={wrapper} untrustedSource={untrustedSource}>
-      {!untrustedSource && enableKatex ? transformOutsideCode(children, renderFormulas) : children}
+    <MarkdownRenderer wrapper={wrapper} untrustedSource={false}>
+      {enableKatex ? transformOutsideCode(children, renderFormulas) : children}
     </MarkdownRenderer>
   );
 }

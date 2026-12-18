@@ -2,6 +2,7 @@ import { useId } from "react";
 import { siteUrl } from "@nocp/shared";
 import * as MarkdownJSX from "markdown-to-jsx";
 import { RuleType } from "markdown-to-jsx";
+import { transformOutsideCode } from "@/lib/markdown";
 import { CodeBlock } from "./code-block";
 import { ArticleImage } from "./article-image";
 import {
@@ -13,39 +14,6 @@ import {
   TableRow
 } from "./ui/table";
 import { ErrorCallout, InfoCallout, TipCallout, WarningCallout } from "./ui/callout";
-
-export function transformOutsideCode(content: string, transform: (text: string) => string) {
-  const codePatterns = [
-    // Fences may contain shorter fences and remain open until the end of the document.
-    /^(?: {0,3}> ?)* {0,3}((`|~)\2{2,})[^\r\n]*(?:\r?\n|$)[\s\S]*?(?:^(?: {0,3}> ?)* {0,3}\1\2*[ \t]*\r?$|(?![\s\S]))/gm,
-    // Inline code may span soft line breaks, but not blank lines.
-    /(?<![\\`])(?:\\\\)*(`+)(?!`)(?:[^\r\n]|\r?\n(?![ \t]*\r?\n))*?(?<!`)\1(?!`)/g,
-    // Indented code starts at the beginning of the document or after a blank line.
-    /(?:^|\r?\n[ \t]*\r?\n)(?:(?: {4}|\t)[^\r\n]*(?:\r?\n|$))+/g,
-  ];
-
-  let result = "";
-  let position = 0;
-
-  while(position < content.length) {
-    let nextCode: RegExpExecArray | null = null;
-
-    for(const pattern of codePatterns) {
-      pattern.lastIndex = position;
-      const match = pattern.exec(content);
-      if(match && (!nextCode || match.index < nextCode.index)) {
-        nextCode = match;
-      }
-    }
-
-    if(!nextCode) break;
-
-    result += transform(content.slice(position, nextCode.index)) + nextCode[0];
-    position = nextCode.index + nextCode[0].length;
-  }
-
-  return result + transform(content.slice(position));
-}
 
 function escapeMarkdownInHtml(content: string) {
   // Preserve comments and Markdown punctuation inside tags. Raw HTML parsing stays disabled separately.

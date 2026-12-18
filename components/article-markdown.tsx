@@ -7,7 +7,8 @@ import "katex";
 import "katex/contrib/mhchem";
 import katex from "katex";
 import bash from "@/lib/hljs/bash";
-import { MarkdownRenderer, transformOutsideCode } from "./markdown-renderer";
+import { transformOutsideCode } from "@/lib/markdown";
+import { MarkdownRenderer } from "./markdown-renderer";
 
 function renderFormulas(content: string) {
   // Keep escaped dollars and prices as text; only display math may span lines.

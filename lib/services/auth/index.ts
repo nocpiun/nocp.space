@@ -5,10 +5,18 @@ import * as userService from "../user";
 import type { UserRecord } from "../user";
 import type { SessionAccess } from "./types";
 import {
-  cookie, readCookie, loginCookie, sessionCookie,
-  getAuthorizationUrl, getProfile,
-  encryptLogin, verifyLogin, loginTTL,
-  signSession, verifySession, sessionTTL
+  cookie,
+  readCookie,
+  loginCookie,
+  sessionCookie,
+  getAuthorizationUrl,
+  getProfile,
+  encryptLogin,
+  verifyLogin,
+  loginTTL,
+  signSession,
+  verifySession,
+  sessionTTL
 } from "./utils";
 
 export { cookie, loginCookie } from "./utils";

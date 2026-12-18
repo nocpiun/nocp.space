@@ -11,8 +11,6 @@ export default defineConfig(({ mode }) => ({
     },
     env: {
       ASSETS: bindings.assets(),
-      GITALK_CLIENT_SECRET: bindings.secret(),
-      GITALK_SESSION_SECRET: bindings.secret(),
       DB: bindings.d1({
         name: "nocp-space-db",
         // cf d1 migrations requires a UUID even for local databases.

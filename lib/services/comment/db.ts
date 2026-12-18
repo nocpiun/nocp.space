@@ -1,4 +1,4 @@
-import { db } from "../db";
+import { query } from "../db";
 import type { CommentQueryWithViewer, CommentRow, CountRow, ReplyTargetRow, ThreadCountRow } from "./types";
 
 // The first parameter is the viewer ID, or null for anonymous requests.
@@ -17,40 +17,44 @@ const selectComments = `
 `;
 
 export function findComment(id: number, userId?: number) {
-  return db()
+  return query("findComment", (db) => db
     .prepare(`${selectComments} WHERE c.id = ?`)
     .bind(userId ?? null, id)
-    .first<CommentRow>();
+    .first<CommentRow>()
+  );
 }
 
 export function findAuthorId(id: number) {
-  return db()
+  return query("findAuthorId", (db) => db
     .prepare(`
       SELECT user_id FROM comments WHERE id = ?
     `)
     .bind(id)
-    .first<number>("user_id");
+    .first<number>("user_id")
+  );
 }
 
 export async function listComments({ thread, parentId, userId }: CommentQueryWithViewer) {
   // NULL sorts first, so roots precede their replies. Each group is ordered oldest first.
-  const statement = parentId === undefined
-    ? db()
-        .prepare(`
-          ${selectComments}
-          WHERE c.thread = ?
-          ORDER BY c.reply_to, c.id
-        `)
-        .bind(userId ?? null, thread)
-    : db()
-        .prepare(`
-          ${selectComments}
-          WHERE c.thread = ? AND c.reply_to = ?
-          ORDER BY c.id
-        `)
-        .bind(userId ?? null, thread, parentId);
+  const { results } = await query("listComments", (db) => {
+    const statement = parentId === undefined
+      ? db
+          .prepare(`
+            ${selectComments}
+            WHERE c.thread = ?
+            ORDER BY c.reply_to, c.id
+          `)
+          .bind(userId ?? null, thread)
+      : db
+          .prepare(`
+            ${selectComments}
+            WHERE c.thread = ? AND c.reply_to = ?
+            ORDER BY c.id
+          `)
+          .bind(userId ?? null, thread, parentId);
 
-  const { results } = await statement.all<CommentRow>();
+    return statement.all<CommentRow>();
+  });
 
   return results;
 }
@@ -60,33 +64,35 @@ export async function countCommentsByThread(threads: string[]) {
     .map(() => "?")
     .join(",");
 
-  const { results } = await db()
+  const { results } = await query("countCommentsByThread", (db) => db
     .prepare(`
       SELECT thread, count(*) AS total FROM comments
       WHERE thread IN (${placeholders})
       GROUP BY thread
     `)
     .bind(...threads)
-    .all<ThreadCountRow>();
+    .all<ThreadCountRow>()
+  );
 
   return results;
 }
 
 export function findReplyTarget(thread: string, id: number) {
-  return db()
+  return query("findReplyTarget", (db) => db
     .prepare(`
       SELECT c.reply_to, author.username
       FROM comments c JOIN users author ON author.id = c.user_id
       WHERE c.thread = ? AND c.id = ?
     `)
     .bind(thread, id)
-    .first<ReplyTargetRow>();
+    .first<ReplyTargetRow>()
+  );
 }
 
 // Comment mutations
 export function insertComment(thread: string, userId: number, content: string, targetId: number | null) {
   // Check that the target still exists and use the root ID for both storage and duplicate detection.
-  return db()
+  return query("insertComment", (db) => db
     .prepare(`
       INSERT INTO comments (thread, user_id, content, reply_to)
       SELECT ?1, ?2, ?3, coalesce(t.reply_to, t.id)
@@ -100,11 +106,12 @@ export function insertComment(thread: string, userId: number, content: string, t
       RETURNING id
     `)
     .bind(thread, userId, content, targetId)
-    .first<number>("id");
+    .first<number>("id")
+  );
 }
 
 export function updateContent(id: number, userId: number, content: string) {
-  return db()
+  return query("updateContent", (db) => db
     .prepare(`
       UPDATE comments
       SET content = ?, updated_at = unixepoch()
@@ -112,34 +119,38 @@ export function updateContent(id: number, userId: number, content: string) {
       RETURNING id
     `)
     .bind(content, id, userId)
-    .first<number>("id");
+    .first<number>("id")
+  );
 }
 
 export function deleteComment(id: number) {
   // Foreign keys cascade the deletion to replies and likes.
-  return db()
+  return query("deleteComment", (db) => db
     .prepare("DELETE FROM comments WHERE id = ? RETURNING id")
     .bind(id)
-    .first<number>("id");
+    .first<number>("id")
+  );
 }
 
 export async function updateLike(userId: number, id: number, liked: boolean) {
-  const mutation = liked
-    ? db().prepare(`
-        INSERT OR IGNORE INTO likes (user_id, comment_id)
-        SELECT ?, id FROM comments WHERE id = ?
-      `)
-    : db().prepare("DELETE FROM likes WHERE user_id = ? AND comment_id = ?");
+  const [, result] = await query("updateLike", (db) => {
+    const mutation = liked
+      ? db.prepare(`
+          INSERT OR IGNORE INTO likes (user_id, comment_id)
+          SELECT ?, id FROM comments WHERE id = ?
+        `)
+      : db.prepare("DELETE FROM likes WHERE user_id = ? AND comment_id = ?");
 
-  const [, result] = await db().batch<CountRow>([
-    mutation.bind(userId, id),
-    db()
-      .prepare(`
-        SELECT (SELECT count(*) FROM likes WHERE comment_id = c.id) AS total
-        FROM comments c WHERE c.id = ?
-      `)
-      .bind(id)
-  ]);
+    return db.batch<CountRow>([
+      mutation.bind(userId, id),
+      db
+        .prepare(`
+          SELECT (SELECT count(*) FROM likes WHERE comment_id = c.id) AS total
+          FROM comments c WHERE c.id = ?
+        `)
+        .bind(id)
+    ]);
+  });
 
   return result.results[0]?.total ?? null;
 }

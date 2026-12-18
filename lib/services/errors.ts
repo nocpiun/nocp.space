@@ -9,6 +9,17 @@ export class ServiceError extends Error {
   }
 }
 
+// Internal diagnostics only. Binding failures must never become API response messages.
+export class BindingError extends Error {
+  constructor(
+    readonly stage: "d1" | "rate_limit",
+    readonly operation: string,
+    cause: unknown
+  ) {
+    super("Worker binding failed.", { cause });
+  }
+}
+
 // Request handling
 export function invalidParams(message = "Invalid parameters."): ServiceError {
   return new ServiceError(400, "INVALID_PARAMS", message);

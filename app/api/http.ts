@@ -1,11 +1,37 @@
 import type { ApiError } from "@/lib/services/dto";
 import {
-  forbidden, invalidParams, payloadTooLarge, ServiceError, unsupportedMediaType
+  BindingError, forbidden, invalidParams, payloadTooLarge, ServiceError, unsupportedMediaType
 } from "@/lib/services/errors";
 import { checkIpLimit } from "@/lib/services/rate-limit";
 
 export interface IdContext {
   params: Promise<{ id: string }>;
+}
+
+// Never log raw messages, stack traces or arbitrary error properties from a binding.
+function getErrorType(error: unknown) {
+  if(error instanceof TypeError) return "TypeError";
+  if(error instanceof RangeError) return "RangeError";
+  if(error instanceof SyntaxError) return "SyntaxError";
+  if(error instanceof ReferenceError) return "ReferenceError";
+  if(error instanceof Error) return "Error";
+
+  return "Unknown";
+}
+
+function logFailure(req: Request, error: unknown) {
+  const binding = error instanceof BindingError ? error : null;
+  const service = error instanceof ServiceError ? error : null;
+  const path = new URL(req.url).pathname.replace(/^(\/api\/comments\/(?:users\/)?)[^/]+/, "$1:id");
+
+  console.error("Comment API request failed", {
+    method: req.method,
+    path,
+    status: service?.status ?? 500,
+    stage: binding?.stage ?? (service ? "service" : "handler"),
+    operation: binding?.operation,
+    errorType: service?.code ?? getErrorType(binding ? binding.cause : error)
+  });
 }
 
 export async function handle(req: Request, run: () => Promise<Response>, login = false) {
@@ -21,6 +47,8 @@ export async function handle(req: Request, run: () => Promise<Response>, login =
     res = await run();
   } catch(error) {
     if(error instanceof ServiceError) {
+      if(error.status >= 500) logFailure(req, error);
+
       const body: ApiError = { code: error.code, message: error.message };
       res = Response.json(body, { status: error.status });
 
@@ -28,10 +56,7 @@ export async function handle(req: Request, run: () => Promise<Response>, login =
         res.headers.set("Retry-After", String(error.retryAfter));
       }
     } else {
-      console.error("Comment API request failed", {
-        method: req.method,
-        path: new URL(req.url).pathname
-      });
+      logFailure(req, error);
 
       const body: ApiError = { code: "INTERNAL_ERROR", message: "Internal server error." };
       res = Response.json(body, { status: 500 });

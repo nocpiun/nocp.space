@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { TramFront } from "lucide-react";
+import { Comments } from "@/components/comments";
 import { Page } from "@/components/page";
 import {
   siteName,
@@ -44,7 +45,7 @@ export default function Links() {
         </Link>
       </Button>
 
-      {/* TODO: Render the "links" comment thread here. */}
+      <Comments thread="links" />
     </Page>
   );
 }

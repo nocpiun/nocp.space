@@ -154,6 +154,41 @@
   }
 }
 
+@layer components {
+  .comment-markdown {
+    > div:not([data-slot]) {
+      @apply space-y-2;
+    }
+    p {
+      @apply whitespace-pre-line;
+    }
+    strong {
+      @apply font-bold;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      @apply font-semibold;
+    }
+    ul, ol {
+      @apply pl-5;
+    }
+    ul {
+      @apply list-disc;
+    }
+    ol {
+      @apply list-decimal;
+    }
+    blockquote {
+      @apply border-l-2 pl-3 text-secondary-foreground;
+    }
+    pre {
+      @apply overflow-x-auto rounded-sm bg-muted p-3 text-sm;
+      code {
+        @apply bg-transparent p-0;
+      }
+    }
+  }
+}
+
 @custom-variant max-xs {
   @media (width < 27rem) {
     @slot;

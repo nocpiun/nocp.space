@@ -3,6 +3,7 @@ import { TechStacks } from "./tech-stacks";
 // import { Agent } from "./agent";
 import { OPanel } from "./opanel";
 import { ProjectsTable } from "./projects-table";
+import { Comments } from "@/components/comments";
 import Calcium from "./calcium";
 
 export default function Home() {
@@ -26,7 +27,7 @@ export default function Home() {
       {/* Projects */}
       <ProjectsTable />
 
-      {/* TODO: Render the "homepage" comment thread here. */}
+      <Comments thread="homepage" title="留言板" />
     </div>
   );
 }

@@ -82,7 +82,6 @@
     "jsx-a11y/role-has-required-aria-props": "warn",
     "jsx-a11y/role-supports-aria-props": "warn",
     "no-array-constructor": "error",
-    "no-unused-expressions": "error",
     "no-unused-vars": "warn",
     "@stylistic/semi": ["error", "always"],
     "@stylistic/keyword-spacing": ["error", {

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { blogName, siteKeywords } from "@nocp/shared";
 import { getNote } from "@/lib/notes";
 import { formatDate } from "@/lib/utils";
+import { Comments } from "@/components/comments";
 import { Markdown } from "@/components/markdown";
 import { Badge } from "@/components/ui/badge";
 
@@ -55,6 +56,8 @@ export default async function Note({
           {note.content}
         </Markdown>
       </div>
+
+      <Comments thread={`note:${slug}`} />
     </div>
   );
 }

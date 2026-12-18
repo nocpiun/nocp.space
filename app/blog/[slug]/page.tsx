@@ -4,6 +4,7 @@ import { Bot } from "lucide-react";
 import { blogName, siteKeywords } from "@nocp/shared";
 import { getArticle } from "@/lib/blog";
 import { formatDate } from "@/lib/utils";
+import { Comments } from "@/components/comments";
 import { Markdown } from "@/components/markdown";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
@@ -71,6 +72,8 @@ export default async function Article({
           {article.content}
         </Markdown>
       </div>
+
+      <Comments thread={`post:${slug}`} />
     </div>
   );
 }

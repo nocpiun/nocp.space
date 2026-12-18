@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { Book, Github, Mail, Tv } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { blogPath, githubAccount } from "@nocp/shared";
+import { blogPath, githubAccount, siteEmail } from "@nocp/shared";
 
 import Avatar from "@/assets/images/avatar.jpg";
 
@@ -78,7 +78,7 @@ export function Banner() {
             variant="ghost"
             size="icon-lg"
             asChild>
-            <Link href="mailto:nriot233@gmail.com" target="_blank">
+            <Link href={`mailto:${siteEmail}`} target="_blank">
               <Mail />
             </Link>
           </Button>

@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { TramFront } from "lucide-react";
-import { Comments } from "@/components/comments";
 import { Page } from "@/components/page";
 import {
   siteName,
   siteDescription,
+  siteEmail,
   siteUrl,
   siteIcon,
   siteThemeColor,
@@ -18,7 +18,9 @@ import links from "@/data/info/links.json";
 export default function Links() {
   return (
     <Page title="友情链接">
-      <p>如果你也想与我交换友链，敬请在下方留言，附上你的网站信息，我会不定时查看更新的😉</p>
+      <p>
+        如果你也想与我交换友链，敬请发送邮件到<a href={`mailto:${siteEmail}`}>{siteEmail}</a>，附上你的网站名称、网址、简介和头像链接 😉
+      </p>
 
       <div className="grid grid-cols-2 gap-5 mb-10 max-xl:grid-cols-1">
         {links.map((item, i) => <LinkCard {...item} key={i}/>)}
@@ -44,8 +46,6 @@ export default function Links() {
           Travelling 开往...
         </Link>
       </Button>
-
-      <Comments thread="links"/>
     </Page>
   );
 }

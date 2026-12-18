@@ -7,7 +7,6 @@ import type { CommentRow } from "./types";
 
 const customThreads = new Set([
   "homepage",
-  "links",
 ]);
 
 export function threadExists(thread: string): boolean {

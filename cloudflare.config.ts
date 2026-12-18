@@ -14,7 +14,7 @@ export default defineConfig(({ mode }) => ({
       GITALK_CLIENT_SECRET: bindings.secret(),
       GITALK_SESSION_SECRET: bindings.secret(),
       DB: bindings.d1({
-        name: "nocp-space-comments",
+        name: "nocp-space-db",
         // cf d1 migrations requires a UUID even for local databases.
         id: mode === "development" ? "00000000-0000-4000-8000-000000000001" : undefined,
       }),

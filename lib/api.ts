@@ -1,5 +1,4 @@
 import axios from "axios";
-import { useLayoutEffect } from "react";
 import useSWR from "swr";
 import useSWRMutation from "swr/mutation";
 import type {
@@ -50,7 +49,7 @@ function commentsKey(thread: string, userId?: number) {
 }
 
 export function useComments(thread: string, userId: number | undefined, initialComments: Comment[]) {
-  const comments = useSWR(
+  return useSWR(
     commentsKey(thread, userId),
     async ([path, thread]) => {
       const { data } = await client.get<CommentList>(path, { params: { thread } });
@@ -58,19 +57,10 @@ export function useComments(thread: string, userId: number | undefined, initialC
     },
     {
       fallbackData: initialComments,
-      revalidateOnMount: false,
+      revalidateOnMount: true,
       shouldRetryOnError: false
     }
   );
-
-  const { mutate } = comments;
-
-  // SWR prefers cached data over fallbackData. Apply each server snapshot before paint.
-  useLayoutEffect(() => {
-    mutate(initialComments, { revalidate: false });
-  }, [initialComments, mutate]);
-
-  return comments;
 }
 
 export function useSaveComment(thread: string, userId: number, editingId?: number) {

@@ -55,15 +55,22 @@ function escapeMarkdownInHtml(content: string) {
 }
 
 function UntrustedLink({ href, children }: React.ComponentProps<"a">) {
-  const url = href && URL.parse(href, siteUrl);
+  if(!href || href.startsWith("//") || /[\s\\]/.test(href)) {
+    return <>{children}</>;
+  }
+
+  let url: URL;
+
+  try {
+    url = new URL(href, siteUrl);
+  } catch {
+    return <>{children}</>;
+  }
 
   if(
-    !url
-    || (url.protocol !== "https:" && url.protocol !== "http:")
+    (url.protocol !== "https:" && url.protocol !== "http:")
     || url.username
     || url.password
-    || href.startsWith("//")
-    || /[\s\\]/.test(href)
   ) {
     return <>{children}</>;
   }

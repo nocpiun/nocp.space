@@ -1,6 +1,6 @@
 interface CodeRange {
-  start: number;
-  end?: number;
+  start: number
+  end?: number
 }
 
 function readFence(line: string) {

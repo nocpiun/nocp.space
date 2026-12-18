@@ -5,7 +5,7 @@ import {
 import { checkIpLimit } from "@/lib/services/rate-limit";
 
 export interface IdContext {
-  params: Promise<{ id: string }>;
+  params: Promise<{ id: string }>
 }
 
 // Never log raw messages, stack traces or arbitrary error properties from a binding.

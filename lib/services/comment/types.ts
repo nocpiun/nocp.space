@@ -2,7 +2,7 @@ import type { CreateCommentPayload, GetCommentsPayload } from "../dto";
 
 // Only the server supplies the viewer ID used to compute likes.
 export interface CommentQueryWithViewer extends GetCommentsPayload {
-  userId?: number;
+  userId?: number
 }
 
 export type ReplyQuery = CommentQueryWithViewer & { parentId: number };
@@ -12,16 +12,16 @@ export type RawCreateCommentPayload = Partial<Record<keyof CreateCommentPayload,
 
 // D1 query results
 export interface CountRow {
-  total: number;
+  total: number
 }
 
 export interface ThreadCountRow extends CountRow {
-  thread: string;
+  thread: string
 }
 
 export interface ReplyTargetRow {
-  reply_to: number | null;
-  username: string;
+  reply_to: number | null
+  username: string
 }
 
 // Root comments have no target. Replies always reference the root.

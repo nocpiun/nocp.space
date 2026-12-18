@@ -16,7 +16,7 @@ import { MarkdownRenderer } from "@/components/markdown-renderer";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
-import { Heart, LogOut, Pen, Reply, Trash } from "lucide-react";
+import { Github, Heart, LogOut, Pen, Reply, Trash } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ErrorCallout } from "./ui/callout";
 
@@ -130,20 +130,27 @@ function CommentItem({ comment, user }: {
   return (
     <div className="w-full flex gap-4 max-sm:gap-2">
       <div className="flex shrink-0 flex-col items-center">
-        <Avatar size="lg" className={comment.parentId === null ? "max-sm:size-8!" : "max-sm:size-7!"}>
-          <AvatarImage src={comment.author.avatarUrl}/>
-          <AvatarFallback>
-            {comment.author.username[0].toUpperCase()}
-          </AvatarFallback>
-        </Avatar>
+        <a href={`https://github.com/${comment.author.username}`} target="_blank">
+          <Avatar
+            size="lg"
+            className={comment.parentId === null ? "max-sm:size-8!" : "max-sm:size-7!"}>
+            <AvatarImage src={comment.author.avatarUrl}/>
+            <AvatarFallback>
+              {comment.author.username[0].toUpperCase()}
+            </AvatarFallback>
+          </Avatar>
+        </a>
         {replies.length > 0 && <div className="w-1 flex-1 bg-muted max-sm:w-0.5"/>}
       </div>
 
       <div className="min-w-0 flex-1 flex flex-col gap-2">
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-y-0.5">
-          <span className="pr-2 font-semibold! wrap-anywhere max-sm:truncate">
+          <a
+            href={`https://github.com/${comment.author.username}`}
+            className="w-fit pr-2 text-foreground font-semibold! wrap-anywhere max-sm:truncate"
+            target="_blank">
             {comment.author.nickname || comment.author.username}
-          </span>
+          </a>
           {comment.updatedAt && (
             <span className="text-sm text-secondary-foreground max-sm:text-xs">（已编辑）</span>
           )}
@@ -255,38 +262,56 @@ export function CommentsClient({ thread, user, comments: initialComments }: {
 
   return (
     <div className="flex flex-col items-center gap-6 max-sm:gap-4">
+      <div className="w-full border-b pb-2 flex justify-between items-end gap-2 max-sm:items-center">
+        <span className="mb-1 text-sm max-sm:mb-0 max-sm:truncate">
+          {
+            user
+            ? <a href={`https://github.com/${user.username}`} target="_blank">@{user.username}</a>
+            : "未登录"
+          }
+        </span>
+        {
+          user
+          ? (
+            <Button
+              variant="ghost"
+              size="sm"
+              className="cursor-pointer max-sm:h-10"
+              disabled={pending}
+              onClick={() => logout({ allDevices: false }, { onSuccess: () => router.refresh() })}>
+              <LogOut />
+              退出登录
+            </Button>
+          )
+          : (
+            <Button
+              size="sm"
+              className="hover:no-underline max-sm:h-10"
+              asChild>
+              <a href={loginUrl}>
+                <Github />
+                使用 GitHub 登录后评论
+              </a>
+            </Button>
+          )
+        }
+      </div>
+      
       {user && (
-        <div className="w-full border-b pb-2 flex justify-between items-end gap-2 max-sm:items-center">
-          <span className="mb-1 text-sm max-sm:mb-0 max-sm:truncate">@{user.username}</span>
-          <Button
-            variant="ghost"
-            className="cursor-pointer max-sm:h-10"
-            disabled={pending}
-            onClick={() => logout({ allDevices: false }, { onSuccess: () => router.refresh() })}>
-            <LogOut />
-            退出登录
-          </Button>
-        </div>
-      )}
-      {
-        user
-        ? (
-          <div className="w-full flex gap-4 max-sm:gap-2">
-            <Avatar size="lg" className="max-sm:size-8!">
+        <div className="w-full flex gap-4 max-sm:gap-2">
+          <a href={`https://github.com/${user.username}`} target="_blank">
+            <Avatar
+              size="lg"
+              className="max-sm:size-8!">
               <AvatarImage src={user.avatarUrl}/>
               <AvatarFallback>
                 {user.username[0].toUpperCase()}
               </AvatarFallback>
             </Avatar>
-            <CommentEditor thread={thread} userId={user.id}/>
-          </div>
-        )
-        : (
-          <Button asChild className="max-sm:h-10">
-            <a href={loginUrl}>使用 GitHub 登录后评论</a>
-          </Button>
-        )
-      }
+          </a>
+          <CommentEditor thread={thread} userId={user.id}/>
+        </div>
+      )}
 
       {error && (
         <ErrorCallout title="错误">{getErrorMessage(error)}</ErrorCallout>

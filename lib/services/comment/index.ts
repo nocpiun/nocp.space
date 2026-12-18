@@ -94,7 +94,7 @@ export async function getCommentCounts(threads: string[]): Promise<Record<string
 }
 
 // Comment mutations
-export async function createComment(user: User, payload: RawCreateCommentPayload): Promise<Comment> {
+export async function createComment(user: User, payload: RawCreateCommentPayload): Promise<number> {
   const { thread, replyTo } = payload;
 
   if(
@@ -157,10 +157,10 @@ export async function createComment(user: User, payload: RawCreateCommentPayload
     throw duplicateComment();
   }
 
-  return readAfterWrite(id, user);
+  return id;
 }
 
-export async function updateComment(user: User, id: number, value: unknown): Promise<Comment> {
+export async function updateComment(user: User, id: number, value: unknown): Promise<void> {
   const content = typeof value === "string" ? value.trim() : "";
 
   if(
@@ -177,8 +177,6 @@ export async function updateComment(user: User, id: number, value: unknown): Pro
 
   const updated = await commentDb.updateContent(id, user.id, content);
   if(updated === null) throw commentNotFound();
-
-  return readAfterWrite(id, user);
 }
 
 export async function deleteComment(user: User, id: number): Promise<void> {
@@ -195,11 +193,4 @@ export async function setLiked(user: User, id: number, liked: boolean): Promise<
   if(likeCount === null) throw commentNotFound();
 
   return { liked, likeCount };
-}
-
-async function readAfterWrite(id: number, user: User): Promise<Comment> {
-  const comment = await getCommentById(id, user.id);
-  if(!comment) throw commentNotFound();
-
-  return comment;
 }

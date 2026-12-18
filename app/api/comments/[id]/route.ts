@@ -23,7 +23,9 @@ export function PATCH(req: Request, { params }: IdContext) {
 
     const { content } = await getRequestBody<UpdateCommentPayload>(req);
 
-    return Response.json(await commentService.updateComment(user, id, content));
+    await commentService.updateComment(user, id, content);
+
+    return new Response(null, { status: 204 });
   });
 }
 

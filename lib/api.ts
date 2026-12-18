@@ -69,13 +69,12 @@ export function useSaveComment(thread: string, userId: number, editingId?: numbe
     async ([path, thread], { arg }: { arg: Omit<CreateCommentPayload, "thread"> }) => {
       if(editingId !== undefined) {
         const payload: UpdateCommentPayload = { content: arg.content };
-        const { data } = await client.patch<Comment>(`${path}/${editingId}`, payload);
-        return data;
+        await client.patch(`${path}/${editingId}`, payload);
+        return;
       }
 
       const payload: CreateCommentPayload = { thread, ...arg };
-      const { data } = await client.post<Comment>(path, payload);
-      return data;
+      await client.post(path, payload);
     },
     { throwOnError: false }
   );

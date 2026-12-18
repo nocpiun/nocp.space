@@ -54,8 +54,8 @@ export function POST(req: Request) {
     await checkUserLimit(user.id, "create");
 
     const payload = await getRequestBody<CreateCommentPayload>(req);
-    const comment = await commentService.createComment(user, payload);
+    const id = await commentService.createComment(user, payload);
 
-    return Response.json(comment, { status: 201 });
+    return Response.json({ id }, { status: 201 });
   });
 }

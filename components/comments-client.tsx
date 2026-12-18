@@ -220,7 +220,7 @@ function CommentItem({ comment, user }: {
                   asChild
                   title="确定删除这条评论吗？"
                   description={
-                    comment.replyCount
+                    comment.parentId === null
                       ? "这条评论及其全部回复都会被删除，且无法恢复。"
                       : "删除后无法恢复。"
                   }

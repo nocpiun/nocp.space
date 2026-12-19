@@ -1,11 +1,11 @@
-import { blogPath, githubAccount, siteUrl } from "@nocp/shared";
+import { blogPath, githubAccount, siteEmail, siteUrl } from "@nocp/shared";
 
 export const profileUrls = {
   blog: `${siteUrl}${blogPath}`,
   github: githubAccount,
   bilibili: "https://space.bilibili.com/167995410",
   x: "https://x.com/norcleeh",
-  email: "mailto:nriot233@gmail.com",
+  email: `mailto:${siteEmail}`,
 } as const;
 
 export const profileLinks = [

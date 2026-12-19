@@ -41,7 +41,7 @@ M: 4/4 % 节拍
 L: 1/4 % 单位音符长度
 Q: 3/8=50 "Slowly" % bpm
 P: (AB)2 % 部分（即曲谱中各个部分的演奏顺序）
-Z: NriotHrreion <nriot233@gmail.com> % 记谱人（将原曲转录为Abc曲谱的人）
+Z: NriotHrreion <me@nocpiun.net> % 记谱人（将原曲转录为Abc曲谱的人）
 % N: % 标注（此处用不到）
 % G: % 组别（此处用不到）
 H: 原曲《梦见家和母亲》是由美国音乐家John Pond Ordway所作，后传入日本，由犬童球渓改编歌词为《旅愁》，后李叔同将其改编为《送别》 % 历史（内容改自维基百科）
@@ -258,7 +258,7 @@ X: 1
 T: 送别
 C: John Pond Ordway
 O: USA
-Z: abc-transcription NriotHrreion <nriot233@gmail.com>
+Z: abc-transcription NriotHrreion <me@nocpiun.net>
 M: 4/4
 L: 1/8
 K: G

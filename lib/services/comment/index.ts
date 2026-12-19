@@ -94,7 +94,7 @@ export async function getCommentCounts(threads: string[]): Promise<Record<string
 }
 
 // Comment mutations
-export async function createComment(user: User, payload: RawCreateCommentPayload): Promise<number> {
+export async function createComment(user: User, payload: RawCreateCommentPayload) {
   const { thread, replyTo } = payload;
 
   if(
@@ -143,9 +143,9 @@ export async function createComment(user: User, payload: RawCreateCommentPayload
     }
   }
 
-  const id = await commentDb.insertComment(thread, user.id, content, targetId);
+  const row = await commentDb.insertComment(thread, user.id, content, targetId);
 
-  if(id === null) {
+  if(row === null) {
     // The target may have been deleted between the lookup and the insert.
     if(
       targetId !== null
@@ -157,7 +157,13 @@ export async function createComment(user: User, payload: RawCreateCommentPayload
     throw duplicateComment();
   }
 
-  return id;
+  return {
+    id: row.id,
+    thread,
+    username: user.username,
+    content,
+    createdAt: new Date(row.created_at * 1000)
+  };
 }
 
 export async function updateComment(user: User, id: number, value: unknown): Promise<void> {

@@ -1,7 +1,12 @@
 import { env } from "cloudflare:workers";
 import { LogLevel, WorkerMailer, WorkerMailerError } from "@workermailer/smtp";
+import { BindingError } from "../errors";
+import { reserveMailQuota } from "./db";
 import type { CommentNotification } from "./types";
 import { formatCommentNotification } from "./utils";
+
+const maxEmailsPerMinute = 5;
+const maxEmailsPerDay = 100;
 
 export async function sendCommentNotification(comment: CommentNotification) {
   const email = env.GMAIL_USER?.trim();
@@ -13,6 +18,10 @@ export async function sendCommentNotification(comment: CommentNotification) {
   }
 
   try {
+    // Failed SMTP attempts still count toward the shared limits.
+    const allowed = await reserveMailQuota(comment.id, maxEmailsPerMinute, maxEmailsPerDay);
+    if(!allowed) return;
+
     const mailer = await WorkerMailer.connect({
       host: "smtp.gmail.com",
       port: 465,
@@ -35,6 +44,11 @@ export async function sendCommentNotification(comment: CommentNotification) {
       await mailer.close();
     }
   } catch(error) {
+    if(error instanceof BindingError) {
+      console.error("Failed to reserve mail quota", { commentId: comment.id });
+      return;
+    }
+
     // SMTP responses may include account details. Only log the error code.
     console.error("Failed to send comment notification", {
       commentId: comment.id,

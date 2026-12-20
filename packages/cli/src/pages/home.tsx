@@ -14,11 +14,11 @@ const logo = [
 const logoWidth = Math.max(...logo.split("\n").map((line) => line.length));
 
 type HomePageProps = {
-  columns: number;
-  rows: number;
-  width: number;
-  selectedLink: number;
-  linkMessage: string;
+  columns: number
+  rows: number
+  width: number
+  selectedLink: number
+  linkMessage: string
 };
 
 export const HomePage = memo(function HomePage({ columns, rows, width, selectedLink, linkMessage }: HomePageProps) {
@@ -49,14 +49,18 @@ export const HomePage = memo(function HomePage({ columns, rows, width, selectedL
         marginBottom={compact ? 0 : 2}>
         <Text color={colors.text} bold italic>Code the future.</Text>
         <Box flexDirection="column" alignItems={sideBySide ? "flex-start" : "center"} marginTop={compact ? 0 : 1}>
-          {sideBySide ? (
-            <>
-              <Text color={colors.secondary}>我是一个热爱代码、开源、音乐</Text>
-              <Text color={colors.secondary}>和 Minecraft 的学生，</Text>
-            </>
-          ) : (
-            <Text color={colors.secondary}>我是一个热爱代码、开源、音乐和Minecraft的学生，</Text>
-          )}
+          {
+            sideBySide
+            ? (
+              <>
+                <Text color={colors.secondary}>我是一个热爱代码、开源、音乐</Text>
+                <Text color={colors.secondary}>和 Minecraft 的学生，</Text>
+              </>
+            )
+            : (
+              <Text color={colors.secondary}>我是一个热爱代码、开源、音乐和Minecraft的学生，</Text>
+            )
+          }
           <Text color={colors.secondary}>很高兴能见到你！</Text>
         </Box>
         <Box justifyContent={sideBySide ? "flex-start" : "center"} flexWrap="wrap" marginTop={compact ? 0 : 1}>

@@ -6,8 +6,8 @@ const bgWrapEnabled = !process.env.NO_COLOR
   && (Boolean(process.stdout.isTTY) || Boolean(process.env.FORCE_COLOR && process.env.FORCE_COLOR !== "0"));
 
 export type LineRange = {
-  start: number;
-  end: number;
+  start: number
+  end: number
 };
 
 function fitRangeOffset(range: LineRange, currentStart: number, visibleCount: number, maxOffset: number): number {
@@ -18,16 +18,16 @@ function fitRangeOffset(range: LineRange, currentStart: number, visibleCount: nu
 }
 
 type ScrollPageProps = {
-  title: string;
-  subtitle?: ReactNode;
-  header?: readonly ReactNode[];
-  lines?: readonly ReactNode[];
-  textLines?: readonly string[];
-  maxHeight: number;
-  keyboardActive: boolean;
-  selectedIndex?: number;
-  itemRanges?: readonly LineRange[];
-  onSelect?: (index: number) => void;
+  title: string
+  subtitle?: ReactNode
+  header?: readonly ReactNode[]
+  lines?: readonly ReactNode[]
+  textLines?: readonly string[]
+  maxHeight: number
+  keyboardActive: boolean
+  selectedIndex?: number
+  itemRanges?: readonly LineRange[]
+  onSelect?: (index: number) => void
 };
 
 export const ScrollPage = memo(function ScrollPage({
@@ -54,7 +54,7 @@ export const ScrollPage = memo(function ScrollPage({
   });
   const start = Math.min(offset, maxOffset);
   const selectable = Boolean(onSelect && itemRanges && itemRanges.length > 0 && selectedIndex !== undefined);
-  const lastScrollRef = useRef<{ time: number; dir: -1 | 1 | 0 }>({ time: 0, dir: 0 });
+  const lastScrollRef = useRef<{ time: number, dir: -1 | 1 | 0 }>({ time: 0, dir: 0 });
   const liveSelectRef = useRef({ index: selectedIndex ?? 0, start });
   liveSelectRef.current = { index: selectedIndex ?? 0, start };
 
@@ -212,7 +212,7 @@ export const ScrollPage = memo(function ScrollPage({
   )), [header]);
 
   const scrollHint = useMemo(
-    () => (!selectable && maxOffset > 0 ? <Text color={colors.muted}>↑↓ 滚动 · PgUp/PgDn</Text> : <Box/>),
+    () => (!selectable && maxOffset > 0 ? <Text color={colors.muted}>↑↓ 滚动 · PgUp/PgDn</Text> : <Box />),
     [maxOffset, selectable],
   );
 
@@ -221,15 +221,19 @@ export const ScrollPage = memo(function ScrollPage({
       {titleRow}
       {headerRows}
       <Box flexDirection="column" height={visibleCount}>
-        {textLines ? (
-          visibleCount > 0 && <Transform transform={transformLine}>{placeholder}</Transform>
-        ) : (
-          lines?.slice(start, start + visibleCount).map((line, index) => (
-            <Box key={start + index} height={1}>
-              {line}
-            </Box>
-          ))
-        )}
+        {
+          textLines
+          ? (
+            visibleCount > 0 && <Transform transform={transformLine}>{placeholder}</Transform>
+          )
+          : (
+            lines?.slice(start, start + visibleCount).map((line, index) => (
+              <Box key={start + index} height={1}>
+                {line}
+              </Box>
+            ))
+          )
+        }
       </Box>
       <Box marginTop={1} height={1} justifyContent="space-between">
         {scrollHint}

@@ -1,6 +1,3 @@
-import axios from "axios";
-import useSWR from "swr";
-import useSWRMutation from "swr/mutation";
 import type {
   ApiError,
   Comment,
@@ -9,6 +6,9 @@ import type {
   LogoutPayload,
   UpdateCommentPayload
 } from "./services/dto";
+import axios from "axios";
+import useSWR from "swr";
+import useSWRMutation from "swr/mutation";
 
 const client = axios.create({ baseURL: "/api" });
 

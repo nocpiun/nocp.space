@@ -25,26 +25,29 @@ export interface ReplyTargetRow {
 }
 
 // Root comments have no target. Replies always reference the root.
-type RootCommentFields = { target_id: null } | {
-  target_id: number;
-  target_user: number;
-  target_username: string;
-  target_nickname: string | null;
-  target_avatar: string;
-};
+type RootCommentFields = (
+  { target_id: null }
+  | {
+    target_id: number
+    target_user: number
+    target_username: string
+    target_nickname: string | null
+    target_avatar: string
+  }
+);
 
 export type CommentRow = RootCommentFields & {
-  id: number;
-  thread: string;
-  content: string;
-  reply_to: number | null;
-  created_at: number;
-  updated_at: number | null;
-  user_id: number;
-  username: string;
-  nickname: string | null;
-  avatar_url: string;
-  likes: number;
-  liked: number;
-  replies: number;
+  id: number
+  thread: string
+  content: string
+  reply_to: number | null
+  created_at: number
+  updated_at: number | null
+  user_id: number
+  username: string
+  nickname: string | null
+  avatar_url: string
+  likes: number
+  liked: number
+  replies: number
 };

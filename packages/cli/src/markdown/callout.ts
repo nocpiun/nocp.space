@@ -2,8 +2,8 @@ import type * as Mdast from "mdast";
 import { colors } from "../theme.js";
 
 export type CalloutStyle = {
-  label: string;
-  color: string;
+  label: string
+  color: string
 };
 
 const calloutStyles: Record<string, CalloutStyle> = {
@@ -18,9 +18,9 @@ const calloutStyles: Record<string, CalloutStyle> = {
 };
 
 export function extractCallout(node: Mdast.Blockquote): {
-  style: CalloutStyle;
-  titleText?: string;
-  children: (Mdast.BlockContent | Mdast.DefinitionContent)[];
+  style: CalloutStyle
+  titleText?: string
+  children: (Mdast.BlockContent | Mdast.DefinitionContent)[]
 } | null {
   const first = node.children[0];
   if(!first || first.type !== "paragraph" || first.children.length === 0) return null;

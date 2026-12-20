@@ -9,7 +9,7 @@ export interface Note {
 }
 
 export type NoteWithContent = Omit<ReturnType<typeof matter>, "data"> & {
-  data: Note;
+  data: Note
 };
 
 const noteSources = import.meta.glob("../data/notes/*.md", {
@@ -31,8 +31,8 @@ export function getAllNotes<T extends boolean = false>(containContent: T): T ext
 
   notes.sort(({ data: a }, { data: b }) => (
     a.date.getTime() !== b.date.getTime()
-      ? b.date.getTime() - a.date.getTime()
-      : b.title.localeCompare(a.title)
+    ? b.date.getTime() - a.date.getTime()
+    : b.title.localeCompare(a.title)
   ));
 
   return (containContent ? notes : notes.map((note) => note.data)) as T extends true ? NoteWithContent[] : Note[];

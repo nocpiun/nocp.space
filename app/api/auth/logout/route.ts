@@ -1,5 +1,5 @@
-import * as authService from "@/lib/services/auth";
 import type { LogoutPayload } from "@/lib/services/dto";
+import * as authService from "@/lib/services/auth";
 import { invalidParams } from "@/lib/services/errors";
 import { handle, getRequestBody } from "../../http";
 

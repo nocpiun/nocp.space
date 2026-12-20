@@ -1,5 +1,5 @@
-import { query } from "../db";
 import type { UserProfile, UserRecord } from "./types";
+import { query } from "../db";
 
 const userFields = "id, username, nickname, avatar_url AS avatarUrl, banned, session_version AS sessionVersion";
 

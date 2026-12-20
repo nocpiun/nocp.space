@@ -7,12 +7,12 @@ import { colors } from "../theme.js";
 import { stripInlineHtml } from "./html.js";
 
 export type InlineSpan = {
-  text: string;
-  color?: string;
-  bold?: boolean;
-  italic?: boolean;
-  strikethrough?: boolean;
-  url?: string;
+  text: string
+  color?: string
+  bold?: boolean
+  italic?: boolean
+  strikethrough?: boolean
+  url?: string
 };
 
 const inlineCodeColor = "#ce9178";
@@ -113,9 +113,11 @@ export function collectPhrasingSpans(
       }
       case "link": {
         const url = resolveSiteUrl(node.url);
-        const children = node.children.length > 0
+        const children = (
+          node.children.length > 0
           ? collectPhrasingSpans(node.children, definitions, { ...base, url })
-          : [{ ...base, url, text: url }];
+          : [{ ...base, url, text: url }]
+        );
         for(const child of children) {
           pushInlineSpan(spans, child);
         }
@@ -124,13 +126,15 @@ export function collectPhrasingSpans(
       case "linkReference": {
         const url = definitions.get(node.identifier.toLowerCase());
         const nextBase = url ? { ...base, url } : base;
-        const children = node.children.length > 0
+        const children = (
+          node.children.length > 0
           ? collectPhrasingSpans(node.children, definitions, nextBase)
           : url
-            ? [{ ...nextBase, text: url }]
-            : node.label
-              ? [{ ...base, text: `[${node.label}]` }]
-              : [];
+          ? [{ ...nextBase, text: url }]
+          : node.label
+          ? [{ ...base, text: `[${node.label}]` }]
+          : []
+        );
         for(const child of children) {
           pushInlineSpan(spans, child);
         }
@@ -256,7 +260,7 @@ export function pushWrappedSpans(
   spans: readonly InlineSpan[],
   width: number,
   defaultColor: string,
-  options?: { prefix?: string; continuationPrefix?: string; prefixColor?: string },
+  options?: { prefix?: string, continuationPrefix?: string, prefixColor?: string },
 ) {
   const prefix = options?.prefix ?? "";
   const continuationPrefix = options?.continuationPrefix ?? " ".repeat(stringWidth(prefix));
@@ -266,9 +270,11 @@ export function pushWrappedSpans(
 
   for(let i = 0; i < wrapped.length; i++) {
     const linePrefix = i === 0 ? prefix : continuationPrefix;
-    const prefixText = linePrefix
+    const prefixText = (
+      linePrefix
       ? styleAnsi(linePrefix, { color: options?.prefixColor ?? colors.border })
-      : "";
+      : ""
+    );
     lines.push(`${prefixText}${renderInlineSegments(wrapped[i], defaultColor)}`);
   }
 }

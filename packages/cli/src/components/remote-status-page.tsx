@@ -2,15 +2,6 @@ import { Box, Text, useInput } from "ink";
 import { colors } from "../theme.js";
 import { ScrollPage } from "./scroll-page.js";
 
-type RemoteStatusPageProps = {
-  title: string;
-  maxHeight: number;
-  loading: boolean;
-  error: string | null;
-  keyboardActive: boolean;
-  onRetry: () => void;
-};
-
 export function RemoteStatusPage({
   title,
   maxHeight,
@@ -18,14 +9,22 @@ export function RemoteStatusPage({
   error,
   keyboardActive,
   onRetry,
-}: RemoteStatusPageProps) {
+}: {
+  title: string
+  maxHeight: number
+  loading: boolean
+  error: string | null
+  keyboardActive: boolean
+  onRetry: () => void
+}) {
   useInput((input, key) => {
     if(key.ctrl && error && input.toLowerCase() === "r") {
       onRetry();
     }
   }, { isActive: keyboardActive && Boolean(error) });
 
-  const lines = loading
+  const lines = (
+    loading
     ? [
       null,
       <Box key="loading" height={1}>
@@ -40,7 +39,8 @@ export function RemoteStatusPage({
       <Box key="retry" height={1}>
         <Text color={colors.muted}>请检查网络后按 Ctrl+R 重试，或按 Esc 返回</Text>
       </Box>,
-    ];
+    ]
+  );
 
   return (
     <ScrollPage

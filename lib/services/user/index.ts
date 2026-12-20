@@ -1,7 +1,7 @@
 import type { User } from "../dto";
+import type { UserProfile, UserRecord } from "./types";
 import { forbidden, userNotFound } from "../errors";
 import { saveProfile, updateBanStatus } from "./db";
-import type { UserProfile, UserRecord } from "./types";
 import { isAdmin } from "./utils";
 
 export { getUserById, incrementSessionVersion } from "./db";

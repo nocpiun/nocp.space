@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { TramFront } from "lucide-react";
-import { Page } from "@/components/page";
 import {
   siteName,
   siteDescription,
@@ -10,6 +9,7 @@ import {
   siteThemeColor,
   travellingUrl,
 } from "@nocp/shared";
+import { Page } from "@/components/page";
 import { LinkCard } from "./link-card";
 import { Button } from "@/components/ui/button";
 

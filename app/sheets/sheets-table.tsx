@@ -1,5 +1,6 @@
 "use client";
 
+import type { SheetItem } from "@nocp/shared";
 import { useRef } from "react";
 import { X } from "lucide-react";
 import Link from "next/link";
@@ -10,7 +11,6 @@ import {
   getFilteredRowModel,
   useReactTable
 } from "@tanstack/react-table";
-import type { SheetItem } from "@nocp/shared";
 import {
   Table,
   TableBody,
@@ -141,9 +141,9 @@ export function SheetsTable() {
                     header.isPlaceholder
                     ? null
                     : flexRender(
-                        header.column.columnDef.header,
-                        header.getContext()
-                      )
+                      header.column.columnDef.header,
+                      header.getContext()
+                    )
                   }
                 </TableHead>
               ))}

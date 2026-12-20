@@ -7,7 +7,7 @@ export function AbcSheet({
   sheet,
   capo
 }: {
-  sheet: string,
+  sheet: string
   capo: number
 }) {
   const id = useId();

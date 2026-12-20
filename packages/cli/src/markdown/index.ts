@@ -49,11 +49,11 @@ function renderBlockNodes(
   width: number,
   definitions: ReadonlyMap<string, string>,
   options?: {
-    defaultColor?: string;
-    prefix?: string;
-    prefixColor?: string;
-    italic?: boolean;
-    listDepth?: number;
+    defaultColor?: string
+    prefix?: string
+    prefixColor?: string
+    italic?: boolean
+    listDepth?: number
   },
 ) {
   const defaultColor = options?.defaultColor ?? colors.prose;
@@ -64,7 +64,12 @@ function renderBlockNodes(
   let hasEmittedBlock = false;
 
   const ensureBlockGap = (tight = false) => {
-    if(hasEmittedBlock && !tight && lines.length > 0 && lines[lines.length - 1] !== "") {
+    if(
+      hasEmittedBlock
+      && !tight
+      && lines.length > 0
+      && lines[lines.length - 1] !== ""
+    ) {
       lines.push("");
     }
     hasEmittedBlock = true;

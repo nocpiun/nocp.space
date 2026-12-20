@@ -85,9 +85,11 @@ function computeTableColumnWidths(rows: readonly (readonly InlineSpan[][])[], ma
     let distributed = 0;
 
     for(const col of unlockedIndices) {
-      const bonus = excessNatural > 0
+      const bonus = (
+        excessNatural > 0
         ? Math.floor((extraPool * Math.max(0, natural[col] - base)) / excessNatural)
-        : 0;
+        : 0
+      );
       const w = base + bonus;
       widths[col] = w;
       distributed += w;
@@ -181,7 +183,10 @@ export function renderTableBlock(
       lines.push(rowStr);
     }
 
-    if(r < wrappedRows.length - 1 && ((r === 0 && hasHeader) || useRowSeparators)) {
+    if(
+      r < wrappedRows.length - 1
+      && ((r === 0 && hasHeader) || useRowSeparators)
+    ) {
       lines.push(makeRule("├", "┼", "┤"));
     }
   }
@@ -189,7 +194,7 @@ export function renderTableBlock(
   lines.push(makeRule("└", "┴", "┘"));
 }
 
-export function parseHtmlTable(block: string): { rows: InlineSpan[][][]; hasHeader: boolean } {
+export function parseHtmlTable(block: string): { rows: InlineSpan[][][], hasHeader: boolean } {
   const rows: InlineSpan[][][] = [];
   let hasHeader = false;
   const rowMatches = block.matchAll(/<tr[\s\S]*?<\/tr>/gi);

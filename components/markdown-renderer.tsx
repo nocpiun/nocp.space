@@ -1,7 +1,6 @@
 import { useId } from "react";
 import { siteUrl } from "@nocp/shared";
-import * as MarkdownJSX from "markdown-to-jsx";
-import { RuleType } from "markdown-to-jsx";
+import MarkdownJSX, { RuleType } from "markdown-to-jsx";
 import { transformOutsideCode } from "@/lib/markdown";
 import { CodeBlock } from "./code-block";
 import { ArticleImage } from "./article-image";
@@ -52,12 +51,14 @@ export function MarkdownRenderer({ wrapper, children, untrustedSource = false }:
   untrustedSource?: boolean
 }) {
   const id = useId();
-  const content = untrustedSource && children.includes("<")
+  const content = (
+    untrustedSource && children.includes("<")
     ? transformOutsideCode(children, escapeMarkdownInHtml)
-    : children;
+    : children
+  );
 
   return (
-    <MarkdownJSX.default options={{
+    <MarkdownJSX options={{
       wrapper: wrapper ? "article" : undefined,
       disableParsingRawHTML: untrustedSource,
       disableAutoLink: untrustedSource,
@@ -102,6 +103,6 @@ export function MarkdownRenderer({ wrapper, children, untrustedSource = false }:
       }
     }}>
       {content}
-    </MarkdownJSX.default>
+    </MarkdownJSX>
   );
 }

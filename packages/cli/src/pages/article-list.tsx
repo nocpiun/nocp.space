@@ -1,6 +1,6 @@
+import type { ArticleSummary, BlogListResponse } from "@nocp/shared";
 import { memo, useMemo, type ReactNode } from "react";
 import { Box, Text } from "ink";
-import type { ArticleSummary, BlogListResponse } from "@nocp/shared";
 import { useCliData } from "../utils/api.js";
 import { RemoteStatusPage } from "../components/remote-status-page.js";
 import { ScrollPage, type LineRange } from "../components/scroll-page.js";
@@ -10,13 +10,13 @@ export const postsApiPath = "/api/cli/posts";
 export const notesApiPath = "/api/cli/notes";
 
 type ArticleListPageProps = {
-  kind: "blog" | "notes";
-  title: string;
-  width: number;
-  maxHeight: number;
-  selectedIndex: number;
-  keyboardActive: boolean;
-  onSelect: (index: number) => void;
+  kind: "blog" | "notes"
+  title: string
+  width: number
+  maxHeight: number
+  selectedIndex: number
+  keyboardActive: boolean
+  onSelect: (index: number) => void
 };
 
 export const ArticleListPage = memo(function ArticleListPage({
@@ -52,9 +52,11 @@ export const ArticleListPage = memo(function ArticleListPage({
       const startLine = builtLines.length;
       const star = recommendedSet.has(entry.title) ? "★ " : "";
       const tagsText = entry.tags.slice(0, 3).map((tag) => `#${tag}`).join(" ");
-      const secondLine = entry.excerpt
+      const secondLine = (
+        entry.excerpt
         ? entry.excerpt
-        : (tagsText || entry.author);
+        : (tagsText || entry.author)
+      );
 
       builtLines.push(
         <Box width={width} height={1} justifyContent="space-between">

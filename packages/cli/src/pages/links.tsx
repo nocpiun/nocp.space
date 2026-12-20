@@ -1,6 +1,5 @@
 import { memo, useMemo, type ReactNode } from "react";
 import { Box, Text } from "ink";
-import { TerminalLink as Link } from "../components/link.js";
 import {
   siteDescription,
   siteIcon,
@@ -9,6 +8,7 @@ import {
   siteUrl,
   type FriendLink,
 } from "@nocp/shared";
+import { TerminalLink as Link } from "../components/link.js";
 import { useCliData } from "../utils/api.js";
 import { RemoteStatusPage } from "../components/remote-status-page.js";
 import { ScrollPage, type LineRange } from "../components/scroll-page.js";
@@ -24,40 +24,49 @@ function formatHost(url: string): string {
   }
 }
 
-type SiteInfoRowProps = {
-  label: string;
-  value: string;
-  url?: string;
-  color?: string;
-  backgroundColor?: string;
-  width: number;
-};
-
-function SiteInfoRow({ label, value, url, color = colors.muted, backgroundColor, width }: SiteInfoRowProps) {
+function SiteInfoRow({
+  label,
+  value,
+  url,
+  color = colors.muted,
+  backgroundColor,
+  width
+}: {
+  label: string
+  value: string
+  url?: string
+  color?: string
+  backgroundColor?: string
+  width: number
+}) {
   return (
     <Box width={width} height={1}>
       <Box width={8} flexShrink={0}>
         <Text color={colors.secondary}>{label}</Text>
       </Box>
       <Box flexGrow={1}>
-        {url ? (
-          <Link url={url}>
+        {
+          url
+          ? (
+            <Link url={url}>
+              <Text color={color} backgroundColor={backgroundColor} wrap="truncate-end">{value}</Text>
+            </Link>
+          )
+          : (
             <Text color={color} backgroundColor={backgroundColor} wrap="truncate-end">{value}</Text>
-          </Link>
-        ) : (
-          <Text color={color} backgroundColor={backgroundColor} wrap="truncate-end">{value}</Text>
-        )}
+          )
+        }
       </Box>
     </Box>
   );
 }
 
 type LinksPageProps = {
-  width: number;
-  maxHeight: number;
-  selectedIndex: number;
-  keyboardActive: boolean;
-  onSelect: (index: number) => void;
+  width: number
+  maxHeight: number
+  selectedIndex: number
+  keyboardActive: boolean
+  onSelect: (index: number) => void
 };
 
 export const LinksPage = memo(function LinksPage({

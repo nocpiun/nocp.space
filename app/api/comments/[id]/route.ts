@@ -1,6 +1,6 @@
+import type { UpdateCommentPayload } from "@/lib/services/dto";
 import * as authService from "@/lib/services/auth";
 import * as commentService from "@/lib/services/comment";
-import type { UpdateCommentPayload } from "@/lib/services/dto";
 import { invalidParams } from "@/lib/services/errors";
 import { checkUserLimit } from "@/lib/services/rate-limit";
 import { handle, getRequestBody, type IdContext } from "../../http";

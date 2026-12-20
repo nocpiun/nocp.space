@@ -13,7 +13,7 @@ export interface Post {
 }
 
 export type Article = Omit<ReturnType<typeof matter>, "data"> & {
-  data: Post;
+  data: Post
 };
 
 const postSources = import.meta.glob("../data/posts/*.md", {
@@ -35,8 +35,8 @@ export function getAllArticles<T extends boolean = false>(containContent: T): T 
 
   articles.sort(({ data: a }, { data: b }) => (
     a.date.getTime() !== b.date.getTime()
-      ? b.date.getTime() - a.date.getTime()
-      : b.title.localeCompare(a.title)
+    ? b.date.getTime() - a.date.getTime()
+    : b.title.localeCompare(a.title)
   ));
 
   return (containContent ? articles : articles.map((article) => article.data)) as T extends true ? Article[] : Post[];
@@ -59,7 +59,11 @@ export function getPostByTitle(title: string): Post | null {
 export function getPostsByCategory(category: string): Post[] {
   const result: Post[] = [];
   for(const post of getAllArticles(false)) {
-    if(post.categories && post.categories.includes(category) && !result.some((p) => p.title === post.title)) {
+    if(
+      post.categories
+      && post.categories.includes(category)
+      && !result.some((p) => p.title === post.title)
+    ) {
       result.push(post);
     }
   }

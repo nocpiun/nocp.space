@@ -1,7 +1,9 @@
 "use client";
 
+import type { Comment, User } from "@/lib/services/dto";
 import { useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { Github, Heart, LogOut, Pen, Reply, Trash } from "lucide-react";
 import {
   getErrorMessage,
   getGitHubLoginUrl,
@@ -10,13 +12,11 @@ import {
   useLogout,
   useSaveComment
 } from "@/lib/api";
-import type { Comment, User } from "@/lib/services/dto";
 import { AlertBox } from "@/components/alert-box";
 import { MarkdownRenderer } from "@/components/markdown-renderer";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
-import { Github, Heart, LogOut, Pen, Reply, Trash } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ErrorCallout } from "./ui/callout";
 
@@ -221,8 +221,8 @@ function CommentItem({ comment, user }: {
                   title="确定删除这条评论吗？"
                   description={
                     comment.parentId === null
-                      ? "这条评论及其全部回复都会被删除，且无法恢复。"
-                      : "删除后无法恢复。"
+                    ? "这条评论及其全部回复都会被删除，且无法恢复。"
+                    : "删除后无法恢复。"
                   }
                   onAction={() => trigger("delete")}>
                   <Button variant="ghost" size="icon-sm" disabled={pending || replyPending}>

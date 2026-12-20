@@ -1,11 +1,11 @@
 "use client";
 
+import type { FriendLink } from "@nocp/shared";
 import {
   Card,
   CardDescription,
   CardTitle
 } from "@/components/ui/card";
-import type { FriendLink } from "@nocp/shared";
 import { Button } from "@/components/ui/button";
 
 export function LinkCard({

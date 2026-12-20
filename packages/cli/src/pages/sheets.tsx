@@ -1,7 +1,7 @@
 import { memo, useMemo, type ReactNode } from "react";
 import { Box, Text } from "ink";
-import { TerminalLink as Link } from "../components/link.js";
 import { siteUrl, type SheetItem } from "@nocp/shared";
+import { TerminalLink as Link } from "../components/link.js";
 import { useCliData } from "../utils/api.js";
 import { RemoteStatusPage } from "../components/remote-status-page.js";
 import { ScrollPage, type LineRange } from "../components/scroll-page.js";
@@ -14,11 +14,11 @@ export function sheetUrl(src: string): string {
 }
 
 type SheetsPageProps = {
-  width: number;
-  maxHeight: number;
-  selectedIndex: number;
-  keyboardActive: boolean;
-  onSelect: (index: number) => void;
+  width: number
+  maxHeight: number
+  selectedIndex: number
+  keyboardActive: boolean
+  onSelect: (index: number) => void
 };
 
 export const SheetsPage = memo(function SheetsPage({
@@ -39,9 +39,11 @@ export const SheetsPage = memo(function SheetsPage({
     for(let index = 0; index < list.length; index++) {
       const item = list[index];
       const selected = index === selectedIndex;
-      const meta = wide
+      const meta = (
+        wide
         ? `${item.author} · ${item.tune}调 · 变调夹${item.capo}品`
-        : `${item.author} · ${item.tune}调`;
+        : `${item.author} · ${item.tune}调`
+      );
 
       if(wide) {
         const lineIndex = builtLines.length;

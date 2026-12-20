@@ -28,16 +28,21 @@ function fitScroll(chars: string[], cursor: number, prevScroll: number, maxWidth
   return start;
 }
 
-type CommandInputProps = {
-  value: string;
-  placeholder: string;
-  interactive: boolean;
-  maxWidth: number;
-  onChange: (value: string) => void;
-  onSubmit: (value: string) => void;
-};
-
-export function CommandInput({ value, placeholder, interactive, maxWidth, onChange, onSubmit }: CommandInputProps) {
+export function CommandInput({
+  value,
+  placeholder,
+  interactive,
+  maxWidth,
+  onChange,
+  onSubmit
+}: {
+  value: string
+  placeholder: string
+  interactive: boolean
+  maxWidth: number
+  onChange: (value: string) => void
+  onSubmit: (value: string) => void
+}) {
   const [offset, setOffset] = useState(() => Array.from(value).length);
   const [scroll, setScroll] = useState(() => {
     const initial = Array.from(value);
@@ -53,8 +58,18 @@ export function CommandInput({ value, placeholder, interactive, maxWidth, onChan
 
   useInput((input, key) => {
     // Global shortcuts never become input text or move the editing cursor.
-    if(key.ctrl || key.meta || key.tab || key.escape || key.upArrow || key.downArrow
-      || key.pageUp || key.pageDown || key.super || key.hyper) return;
+    if(
+      key.ctrl
+      || key.meta
+      || key.tab
+      || key.escape
+      || key.upArrow
+      || key.downArrow
+      || key.pageUp
+      || key.pageDown
+      || key.super
+      || key.hyper
+    ) return;
 
     if(key.return) {
       onSubmit(value);
@@ -97,13 +112,17 @@ export function CommandInput({ value, placeholder, interactive, maxWidth, onChan
 
   return (
     <Text dimColor={!value}>
-      {interactive ? (
-        <>
-          {displayed.slice(viewStart, cursor).join("")}
-          <Text inverse>{displayed[cursor] || " "}</Text>
-          {displayed.slice(cursor + 1, viewEnd).join("")}
-        </>
-      ) : displayed.slice(viewStart, viewEnd).join("")}
+      {
+        interactive
+        ? (
+          <>
+            {displayed.slice(viewStart, cursor).join("")}
+            <Text inverse>{displayed[cursor] || " "}</Text>
+            {displayed.slice(cursor + 1, viewEnd).join("")}
+          </>
+        )
+        : displayed.slice(viewStart, viewEnd).join("")
+      }
     </Text>
   );
 }

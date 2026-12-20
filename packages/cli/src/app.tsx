@@ -30,23 +30,22 @@ async function openExternalUrl(url: string) {
   await open(url);
 }
 
-type Route =
-  | { page: Page }
-  | { page: "article"; kind: "blog" | "notes"; slug: string };
-
-type AppProps = {
-  interactive: boolean;
-  openLink?: (url: string) => Promise<void>;
-  commands?: readonly Command[];
-  initialPage?: Page;
-};
+type Route = (
+  { page: Page }
+  | { page: "article", kind: "blog" | "notes", slug: string }
+);
 
 export function App({
   interactive,
   openLink = openExternalUrl,
   commands = homeCommands,
   initialPage = "home",
-}: AppProps) {
+}: {
+  interactive: boolean
+  openLink?: (url: string) => Promise<void>
+  commands?: readonly Command[]
+  initialPage?: Page
+}) {
   const { columns, rows } = useWindowSize();
   // Keep the last terminal row free so Windows can use incremental rendering.
   const viewportHeight = Math.max(1, rows - 1);
@@ -82,17 +81,19 @@ export function App({
   const selectedCommand = commandMenuOpen ? matchingCommands[selection.index] : undefined;
   const keyboardActive = interactive && !commandMenuOpen;
   const tabHint = commandMenuOpen ? "Tab 补全" : "Tab 命令";
-  const inputHint = page === "home"
+  const inputHint = (
+    page === "home"
     ? columns < 54
       ? "Shift+Tab 切换选择"
       : columns < 78
-        ? `${tabHint} · Shift+Tab 切换选择`
-        : `↑/↓ 选择 · ${tabHint} · Enter 确认 · Shift+Tab 切换选择`
+      ? `${tabHint} · Shift+Tab 切换选择`
+      : `↑/↓ 选择 · ${tabHint} · Enter 确认 · Shift+Tab 切换选择`
     : columns < 54
-      ? `${tabHint} · Esc 返回`
-      : columns < 78
-        ? `${tabHint} · Enter 确认 · Esc 返回`
-        : `↑/↓ 选择 · ${tabHint} · Enter 确认 · Esc 返回`;
+    ? `${tabHint} · Esc 返回`
+    : columns < 78
+    ? `${tabHint} · Enter 确认 · Esc 返回`
+    : `↑/↓ 选择 · ${tabHint} · Enter 确认 · Esc 返回`
+  );
 
   const selectFriendLink = useCallback((index: number) => {
     setPageSelection((prev) => ({ ...prev, links: index }));
@@ -209,7 +210,10 @@ export function App({
   function pushRoute(next: Route) {
     setHistory((previous) => {
       const top = previous[previous.length - 1];
-      if(top.page === next.page && (top.page !== "article" || (next.page === "article" && top.kind === next.kind && top.slug === next.slug))) {
+      if(
+        top.page === next.page
+        && (top.page !== "article" || (next.page === "article" && top.kind === next.kind && top.slug === next.slug))
+      ) {
         return previous;
       }
       return [...previous, next];
@@ -360,9 +364,11 @@ export function App({
     }
   }
 
-  const headerPath = route.page === "article"
+  const headerPath = (
+    route.page === "article"
     ? `~/${route.kind}/${route.slug}`
-    : pagePaths[route.page];
+    : pagePaths[route.page]
+  );
 
   if(tooSmall) {
     return (

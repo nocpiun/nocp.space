@@ -1,8 +1,8 @@
+import type { CommentNotification } from "./types";
 import { env } from "cloudflare:workers";
 import { LogLevel, WorkerMailer, WorkerMailerError } from "@workermailer/smtp";
 import { BindingError } from "../errors";
 import { reserveMailQuota } from "./db";
-import type { CommentNotification } from "./types";
 import { formatCommentNotification } from "./utils";
 
 const maxEmailsPerMinute = 5;

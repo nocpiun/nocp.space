@@ -3,11 +3,11 @@ import { travellingUrl } from "@nocp/shared";
 export type Page = "home" | "help" | "links" | "donate" | "projects" | "sheets" | "blog" | "notes";
 
 export type Command = {
-  name: string;
-  description: string;
-  page?: Page;
-  action?: "back";
-  url?: string;
+  name: string
+  description: string
+  page?: Page
+  action?: "back"
+  url?: string
 };
 
 export const pagePaths: Record<Page, string> = {

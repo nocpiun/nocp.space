@@ -1,6 +1,6 @@
+import type { ArticleDetail } from "@nocp/shared";
 import { memo, useMemo } from "react";
 import { Box, Text } from "ink";
-import type { ArticleDetail } from "@nocp/shared";
 import { useCliData } from "../utils/api.js";
 import { RemoteStatusPage } from "../components/remote-status-page.js";
 import { ScrollPage } from "../components/scroll-page.js";
@@ -8,11 +8,11 @@ import { renderMarkdownLines } from "../markdown/index.js";
 import { colors } from "../theme.js";
 
 type ArticlePageProps = {
-  kind: "blog" | "notes";
-  slug: string;
-  width: number;
-  maxHeight: number;
-  keyboardActive: boolean;
+  kind: "blog" | "notes"
+  slug: string
+  width: number
+  maxHeight: number
+  keyboardActive: boolean
 };
 
 export const ArticlePage = memo(function ArticlePage({

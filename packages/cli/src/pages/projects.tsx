@@ -1,7 +1,7 @@
+import type { ProjectsResponse } from "@nocp/shared";
 import { memo, useMemo, type ReactNode } from "react";
 import { Box, Text } from "ink";
 import { TerminalLink as Link } from "../components/link.js";
-import type { ProjectsResponse } from "@nocp/shared";
 import { useCliData } from "../utils/api.js";
 import { RemoteStatusPage } from "../components/remote-status-page.js";
 import { ScrollPage, type LineRange } from "../components/scroll-page.js";
@@ -22,12 +22,12 @@ function formatHost(url: string): string {
 }
 
 export type ProjectEntry = {
-  name: string;
-  description: string;
-  openUrl: string;
-  meta: string;
-  shortMeta: string;
-  featured: boolean;
+  name: string
+  description: string
+  openUrl: string
+  meta: string
+  shortMeta: string
+  featured: boolean
 };
 
 export function buildProjectEntries(data: ProjectsResponse): ProjectEntry[] {
@@ -55,11 +55,11 @@ export function buildProjectEntries(data: ProjectsResponse): ProjectEntry[] {
 }
 
 type ProjectsPageProps = {
-  width: number;
-  maxHeight: number;
-  selectedIndex: number;
-  keyboardActive: boolean;
-  onSelect: (index: number) => void;
+  width: number
+  maxHeight: number
+  selectedIndex: number
+  keyboardActive: boolean
+  onSelect: (index: number) => void
 };
 
 export const ProjectsPage = memo(function ProjectsPage({

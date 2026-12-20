@@ -1,56 +1,56 @@
 export type FriendLink = {
-  name: string;
-  description: string;
-  url: string;
-  avatar: string;
+  name: string
+  description: string
+  url: string
+  avatar: string
 };
 
 export type FeaturedProject = {
-  name: string;
-  description: string;
-  url: string;
-  repo?: string;
+  name: string
+  description: string
+  url: string
+  repo?: string
 };
 
 export type ProjectItem = {
-  name: string;
-  year: number;
-  description: string;
-  url?: string;
-  repo: string;
+  name: string
+  year: number
+  description: string
+  url?: string
+  repo: string
 };
 
 export type SheetItem = {
-  name: string;
-  author: string;
-  tune: string;
-  capo: number;
-  src: string;
+  name: string
+  author: string
+  tune: string
+  capo: number
+  src: string
 };
 
 export type ArticleSummary = {
-  slug: string;
-  title: string;
-  author: string;
-  date: string;
-  categories?: string[];
-  tags: string[];
-  excerpt?: string;
-  hasAI?: boolean;
+  slug: string
+  title: string
+  author: string
+  date: string
+  categories?: string[]
+  tags: string[]
+  excerpt?: string
+  hasAI?: boolean
 };
 
 export type ArticleDetail = ArticleSummary & {
-  content: string;
+  content: string
 };
 
 export type ProjectsResponse = {
-  featured: readonly FeaturedProject[];
-  projects: readonly ProjectItem[];
+  featured: readonly FeaturedProject[]
+  projects: readonly ProjectItem[]
 };
 
 export type BlogListResponse = {
-  recommended: readonly string[];
-  posts: readonly ArticleSummary[];
+  recommended: readonly string[]
+  posts: readonly ArticleSummary[]
 };
 
 export const featuredProjects: readonly FeaturedProject[] = [

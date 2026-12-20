@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
+import { siteName, siteDescription, siteKeywords } from "@nocp/shared";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
-import { siteName, siteDescription, siteKeywords } from "@nocp/shared";
 import { cn } from "@/lib/utils";
 
 import "./globals.css";

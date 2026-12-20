@@ -3,8 +3,8 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { Book, Github, Mail, Tv } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { blogPath, githubAccount, siteEmail } from "@nocp/shared";
+import { Button } from "@/components/ui/button";
 
 import Avatar from "@/assets/images/avatar.jpg";
 

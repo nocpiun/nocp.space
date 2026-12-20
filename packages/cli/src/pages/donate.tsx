@@ -1,7 +1,7 @@
 import { memo, useMemo, type ReactNode } from "react";
 import { Box, Text } from "ink";
-import { TerminalLink as Link } from "../components/link.js";
 import { siteUrl } from "@nocp/shared";
+import { TerminalLink as Link } from "../components/link.js";
 import { ScrollPage } from "../components/scroll-page.js";
 import { colors } from "../theme.js";
 
@@ -30,9 +30,9 @@ const qrHorizontalLine = "─".repeat(qrInnerWidth);
 const qrSidePad = " ".repeat(qrInnerPaddingX);
 
 type DonatePageProps = {
-  width: number;
-  maxHeight: number;
-  keyboardActive: boolean;
+  width: number
+  maxHeight: number
+  keyboardActive: boolean
 };
 
 export const DonatePage = memo(function DonatePage({
@@ -41,11 +41,13 @@ export const DonatePage = memo(function DonatePage({
   keyboardActive,
 }: DonatePageProps) {
   const lines = useMemo(() => {
-    const introTexts = width >= 68
+    const introTexts = (
+      width >= 68
       ? ["打赏能给予我创造和开发的动力，如果你对我的项目感到满意，欢迎打赏！"]
       : width >= 38
-        ? ["打赏能给予我创造和开发的动力，", "如果你对我的项目感到满意，欢迎打赏！"]
-        : ["打赏能给予我创造和开发的动力，", "如果你对我的项目感到满意，", "欢迎打赏！"];
+      ? ["打赏能给予我创造和开发的动力，", "如果你对我的项目感到满意，欢迎打赏！"]
+      : ["打赏能给予我创造和开发的动力，", "如果你对我的项目感到满意，", "欢迎打赏！"]
+    );
 
     const centered = (node: ReactNode) => (
       <Box width={width} height={1} justifyContent="center">

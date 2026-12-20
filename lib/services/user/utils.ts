@@ -1,6 +1,6 @@
-import { env } from "cloudflare:workers";
 import type { User } from "../dto";
 import type { UserProfile } from "./types";
+import { env } from "cloudflare:workers";
 
 export function isAdmin(id: number) {
   return String(id) === env.COMMENT_ADMIN_ID;

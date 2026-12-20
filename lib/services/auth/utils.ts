@@ -1,10 +1,23 @@
-import { env } from "cloudflare:workers";
+import type { UserProfile } from "../user";
+import type {
+  GitHubRequest,
+  GitHubToken,
+  GitHubUser,
+  KeyPurpose,
+  LoginState,
+  Session
+} from "./types";
 import { createHash, createHmac } from "node:crypto";
+import { env } from "cloudflare:workers";
 import { EncryptJWT, jwtDecrypt, jwtVerify, SignJWT } from "jose";
 import { cookies } from "next/headers";
-import { authUnavailable, githubUnavailable, invalidProfile, invalidState, unauthorized } from "../errors";
-import type { UserProfile } from "../user";
-import type { GitHubRequest, GitHubToken, GitHubUser, KeyPurpose, LoginState, Session } from "./types";
+import {
+  authUnavailable,
+  githubUnavailable,
+  invalidProfile,
+  invalidState,
+  unauthorized
+} from "../errors";
 
 export const sessionTTL = 7 * 24 * 60 * 60;
 export const loginTTL = 600;

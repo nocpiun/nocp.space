@@ -3,12 +3,11 @@
 import { useEffect } from "react";
 import hljs from "highlight.js";
 import hljsAbc from "highlightjs-abc";
-import "katex";
-import "katex/contrib/mhchem";
 import katex from "katex";
 import bash from "@/lib/hljs/bash";
 import { transformOutsideCode } from "@/lib/markdown";
 import { MarkdownRenderer } from "./markdown-renderer";
+import "katex/contrib/mhchem";
 
 function renderFormulas(content: string) {
   // Keep escaped dollars and prices as text; only display math may span lines.

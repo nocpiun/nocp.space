@@ -1,13 +1,13 @@
+import type { Command } from "../commands.js";
 import { memo, useMemo } from "react";
 import { Box, Text } from "ink";
-import type { Command } from "../commands.js";
 import { ScrollPage } from "../components/scroll-page.js";
 import { colors } from "../theme.js";
 
 type HelpLine = {
-  label: string;
-  description?: string;
-  labelWidth?: number;
+  label: string
+  description?: string
+  labelWidth?: number
 };
 
 const shortcuts: HelpLine[] = [
@@ -42,10 +42,10 @@ function HelpRow({ line }: { line?: HelpLine }) {
 }
 
 type HelpPageProps = {
-  commands: readonly Command[];
-  width: number;
-  maxHeight: number;
-  keyboardActive: boolean;
+  commands: readonly Command[]
+  width: number
+  maxHeight: number
+  keyboardActive: boolean
 };
 
 export const HelpPage = memo(function HelpPage({ commands, width, maxHeight, keyboardActive }: HelpPageProps) {
@@ -59,12 +59,14 @@ export const HelpPage = memo(function HelpPage({ commands, width, maxHeight, key
         labelWidth: 14,
       })),
     ];
-    const rows = wide
+    const rows = (
+      wide
       ? Array.from({ length: Math.max(commandLines.length, shortcuts.length) }, (_, index) => ({
         left: commandLines[index],
         right: shortcuts[index],
       }))
-      : [...commandLines, { label: "" }, ...shortcuts].map((line) => ({ left: line, right: undefined }));
+      : [...commandLines, { label: "" }, ...shortcuts].map((line) => ({ left: line, right: undefined }))
+    );
 
     return rows.map((row, index) => (
       <Box key={index} width={width} height={1}>

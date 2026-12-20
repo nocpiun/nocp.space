@@ -1,7 +1,7 @@
-import { NextResponse } from "next/server";
 import type { ArticleSummary } from "@nocp/shared";
 import type { Post } from "@/lib/blog";
 import type { Note } from "@/lib/notes";
+import { NextResponse } from "next/server";
 
 export function formatArticleDate(date: Date): string {
   const time = date instanceof Date ? date.getTime() : new Date(date).getTime();

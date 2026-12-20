@@ -30,21 +30,21 @@ function getFgSequence(hex: string): string {
 }
 
 export type AnsiStyle = {
-  color?: string;
-  backgroundColor?: string;
-  restoreBackgroundColor?: string;
-  bold?: boolean;
-  italic?: boolean;
-  strikethrough?: boolean;
-  url?: string;
+  color?: string
+  backgroundColor?: string
+  restoreBackgroundColor?: string
+  bold?: boolean
+  italic?: boolean
+  strikethrough?: boolean
+  url?: string
 };
 
 export type AnsiRun = {
-  text: string;
-  color?: string;
-  bold?: boolean;
-  italic?: boolean;
-  strikethrough?: boolean;
+  text: string
+  color?: string
+  bold?: boolean
+  italic?: boolean
+  strikethrough?: boolean
 };
 
 export function styleAnsi(text: string, style: AnsiStyle): string {

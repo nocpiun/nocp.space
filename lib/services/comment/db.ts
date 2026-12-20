@@ -1,5 +1,5 @@
-import { query } from "../db";
 import type { CommentQueryWithViewer, CommentRow, CountRow, ReplyTargetRow, ThreadCountRow } from "./types";
+import { query } from "../db";
 
 // The first parameter is the viewer ID, or null for anonymous requests.
 const selectComments = `
@@ -37,21 +37,21 @@ export function findAuthorId(id: number) {
 export async function listComments({ thread, parentId, userId }: CommentQueryWithViewer) {
   // NULL sorts first, so roots precede their replies. Each group is ordered oldest first.
   const { results } = await query("listComments", (db) => {
-    const statement = parentId === undefined
-      ? db
-          .prepare(`
+    const statement = (
+      parentId === undefined
+      ? db.prepare(`
             ${selectComments}
             WHERE c.thread = ?
             ORDER BY c.reply_to, c.id
           `)
-          .bind(userId ?? null, thread)
-      : db
-          .prepare(`
+        .bind(userId ?? null, thread)
+      : db.prepare(`
             ${selectComments}
             WHERE c.thread = ? AND c.reply_to = ?
             ORDER BY c.id
           `)
-          .bind(userId ?? null, thread, parentId);
+        .bind(userId ?? null, thread, parentId)
+    );
 
     return statement.all<CommentRow>();
   });
@@ -134,12 +134,14 @@ export function deleteComment(id: number) {
 
 export async function updateLike(userId: number, id: number, liked: boolean) {
   const [, result] = await query("updateLike", (db) => {
-    const mutation = liked
+    const mutation = (
+      liked
       ? db.prepare(`
           INSERT OR IGNORE INTO likes (user_id, comment_id)
           SELECT ?, id FROM comments WHERE id = ?
         `)
-      : db.prepare("DELETE FROM likes WHERE user_id = ? AND comment_id = ?");
+      : db.prepare("DELETE FROM likes WHERE user_id = ? AND comment_id = ?")
+    );
 
     return db.batch<CountRow>([
       mutation.bind(userId, id),

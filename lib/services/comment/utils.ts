@@ -1,9 +1,9 @@
+import type { Comment } from "../dto";
+import type { CommentRow } from "./types";
 import { getArticle } from "@/lib/blog";
 import { getNote } from "@/lib/notes";
 import { getSheet } from "@/lib/sheets";
-import type { Comment } from "../dto";
 import { toPublicUser } from "../user";
-import type { CommentRow } from "./types";
 
 const customThreads = new Set([
   "homepage",
@@ -63,9 +63,11 @@ export function toComment(row: CommentRow): Comment {
     liked: Boolean(row.liked),
     replyCount: row.replies,
     createdAt: new Date(row.created_at * 1000).toISOString(),
-    updatedAt: row.updated_at
+    updatedAt: (
+      row.updated_at
       ? new Date(row.updated_at * 1000).toISOString()
       : null
+    )
   };
 }
 

@@ -1,9 +1,9 @@
 import type { Comment, CommentLike, CommentList, User } from "../dto";
+import type { CommentQueryWithViewer, RawCreateCommentPayload, ReplyQuery } from "./types";
 import {
   commentNotFound, duplicateComment, forbidden, invalidContent, invalidParams, invalidReply, threadNotFound
 } from "../errors";
 import * as commentDb from "./db";
-import type { CommentQueryWithViewer, RawCreateCommentPayload, ReplyQuery } from "./types";
 import { groupComments, prependMention, threadExists, toComment } from "./utils";
 
 export type { Comment, CommentList, CreateCommentPayload, GetCommentsPayload } from "../dto";

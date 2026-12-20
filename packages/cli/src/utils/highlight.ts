@@ -20,15 +20,15 @@ import { colors } from "../theme.js";
 import { charWidth } from "./text-width.js";
 
 export type HighlightToken = {
-  text: string;
-  color: string;
-  italic?: boolean;
-  bold?: boolean;
+  text: string
+  color: string
+  italic?: boolean
+  bold?: boolean
 };
 
 export type HighlightedLine = {
-  tokens: HighlightToken[];
-  backgroundColor?: string;
+  tokens: HighlightToken[]
+  backgroundColor?: string
 };
 
 const themeName = "2026-dark";
@@ -69,7 +69,12 @@ function pushToken(
 ) {
   if(!text) return;
   const last = tokens[tokens.length - 1];
-  if(last && last.color === color && Boolean(last.italic) === italic && Boolean(last.bold) === bold) {
+  if(
+    last
+    && last.color === color
+    && Boolean(last.italic) === italic
+    && Boolean(last.bold) === bold
+  ) {
     last.text += text;
     return;
   }
@@ -151,7 +156,10 @@ export function wrapHighlightedLine(line: HighlightedLine, maxWidth: number): Hi
   for(const token of line.tokens) {
     for(const ch of token.text) {
       const w = charWidth(ch);
-      if(currentWidth + w > maxWidth && wrapped[wrapped.length - 1].tokens.length > 0) {
+      if(
+        currentWidth + w > maxWidth
+        && wrapped[wrapped.length - 1].tokens.length > 0
+      ) {
         wrapped.push({ tokens: [], backgroundColor: line.backgroundColor });
         currentWidth = 0;
       }

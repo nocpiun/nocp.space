@@ -31,5 +31,8 @@ jobs:
       - name: Type check
         run: npm run typecheck
 
+      - name: Type check CLI
+        run: npm run typecheck --workspace=nocp.space
+
       - name: Lint
         run: npm run lint

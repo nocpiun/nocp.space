@@ -15,11 +15,11 @@ const SplitText = dynamic(
 
 export function Banner() {
   return (
-    <section className="pt-40 flex justify-between items-center max-md:justify-center">
+    <section className="pt-40 flex justify-between max-md:justify-center items-center">
       <div className="flex flex-col items-start max-md:items-center max-md:gap-2">
         <SplitText
           text="Code the future."
-          className="text-5xl font-normal italic overflow-visible"
+          className="overflow-visible text-5xl font-normal italic"
           delay={150}
           duration={2}
           ease="power3.out"
@@ -27,22 +27,22 @@ export function Banner() {
           onLetterAnimationComplete={() => {}}/>
         
         <img
-          className="w-40 h-40 mt-10 rounded-full shadow-xl hidden max-md:block"
+          className="w-40 h-40 mt-10 rounded-full max-md:block hidden shadow-xl"
           src={Avatar.src}
           alt="avatar"/>
         
-        <span className="mt-10 text-lg *:leading-9 max-md:text-center">
+        <span className="mt-10 text-lg max-md:text-center *:leading-9">
           我是一个热爱代码、开源、音乐和Minecraft的学生，<br />
           很高兴能见到你！👋
         </span>
 
-        <div className="my-4 w-[50%] h-8 px-2 py-1 flex items-center text-sm bg-muted rounded-sm before:content-['$'] before:text-secondary-foreground before:mr-1.5">
+        <div className="w-[50%] h-8 my-4 before:mr-1.5 px-2 py-1 rounded-sm flex items-center bg-muted before:content-['$'] text-sm before:text-secondary-foreground">
           npx nocp.space
         </div>
 
         <div className="mt-6 flex flex-wrap max-md:justify-center gap-0 [&>a]:text-foreground [&>a]:no-underline [&>a]:rounded-full">
           <Button
-            className="text-white! bg-theme hover:bg-theme-foreground mr-2"
+            className="mr-2 bg-theme hover:bg-theme-foreground text-white!"
             size="lg"
             asChild>
             <Link href={blogPath}>
@@ -86,7 +86,7 @@ export function Banner() {
       </div>
 
       <img
-        className="w-40 h-40 rounded-full shadow-xl max-md:hidden"
+        className="w-40 h-40 rounded-full max-md:hidden shadow-xl"
         src={Avatar.src}
         alt="avatar"/>
     </section>

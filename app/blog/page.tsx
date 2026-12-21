@@ -21,13 +21,13 @@ export default function BlogOverview() {
   const notes = getAllNotes(false);
 
   return (
-    <div className="page-padding flex gap-10">
+    <div className="flex gap-10 page-padding">
       <BlogTabs posts={posts} notes={notes}/>
 
-      <div className="flex-1/3 flex flex-col gap-7 max-md:hidden">
+      <div className="flex-1/3 flex max-md:hidden flex-col gap-7">
         <Card className="rounded-md">
           <CardHeader>
-            <CardTitle className="flex gap-2 items-center">
+            <CardTitle className="flex items-center gap-2">
               <BookMarked size={20}/>
               推荐阅读
             </CardTitle>
@@ -50,7 +50,7 @@ export default function BlogOverview() {
         </Card>
         <Card className="rounded-md">
           <CardHeader>
-            <CardTitle className="flex gap-2 items-center">
+            <CardTitle className="flex items-center gap-2">
               <Tag size={20}/>
               标签
             </CardTitle>
@@ -69,7 +69,7 @@ export default function BlogOverview() {
         </Card>
         <Card className="rounded-md">
           <CardHeader>
-            <CardTitle className="flex gap-2 items-center">
+            <CardTitle className="flex items-center gap-2">
               <Rss size={20}/>
               订阅 RSS Feed
             </CardTitle>

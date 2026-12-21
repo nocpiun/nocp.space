@@ -22,7 +22,7 @@ export default function Links() {
         如果你也想与我交换友链，敬请发送邮件到<a href={`mailto:${siteEmail}`}>{siteEmail}</a>，附上你的网站名称、网址、简介和头像链接 😉
       </p>
 
-      <div className="grid grid-cols-2 gap-5 mb-10 max-xl:grid-cols-1">
+      <div className="mb-10 grid grid-cols-2 max-xl:grid-cols-1 gap-5">
         {links.map((item, i) => <LinkCard {...item} key={i}/>)}
       </div>
 

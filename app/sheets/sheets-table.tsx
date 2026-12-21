@@ -28,7 +28,7 @@ const columns: ColumnDef<SheetItem>[] = [
   {
     accessorKey: "name",
     header() {
-      return <span className="block px-3">曲目</span>;
+      return <span className="px-3 block">曲目</span>;
     },
     cell({ getValue, row }) {
       const name = getValue() as string;
@@ -75,7 +75,7 @@ const columns: ColumnDef<SheetItem>[] = [
   {
     accessorKey: "src",
     header() {
-      return <span className="block text-right px-3">曲谱</span>;
+      return <span className="px-3 block text-right">曲谱</span>;
     },
     cell({ getValue }) {
       const src = getValue() as string;

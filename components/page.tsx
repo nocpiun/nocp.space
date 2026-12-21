@@ -10,8 +10,8 @@ export function Page({
   title: string
 }) {
   return (
-    <div className={cn(className, "page-padding pt-36")} {...props}>
-      <h1 className="text-4xl font-bold mb-7">
+    <div className={cn(className, "pt-36 page-padding")} {...props}>
+      <h1 className="mb-7 text-4xl font-bold">
         {title}
       </h1>
 

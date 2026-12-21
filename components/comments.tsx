@@ -11,10 +11,10 @@ import { Spinner } from "./ui/spinner";
 export function Comments({ thread }: { thread: string }) {
   return (
     <section id="comments">
-      <h2 className="mb-6 text-2xl font-semibold max-sm:mb-4 max-sm:text-xl">评论</h2>
+      <h2 className="mb-6 max-sm:mb-4 text-2xl max-sm:text-xl font-semibold">评论</h2>
       <Suspense
         key={thread}
-        fallback={<Spinner className="mt-4 mx-auto"/>}>
+        fallback={<Spinner className="mx-auto mt-4"/>}>
         <CommentsContent thread={thread}/>
       </Suspense>
     </section>

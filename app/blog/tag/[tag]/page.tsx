@@ -25,7 +25,7 @@ export default async function Tag({
   const posts = getPostsByTag(decodeURIComponent(tag));
 
   return (
-    <div className="page-padding flex flex-col gap-10">
+    <div className="flex flex-col gap-10 page-padding">
       <div className="mt-6 space-y-5">
         <h2 className="text-4xl font-bold">{"#"+ decodeURIComponent(tag)}</h2>
         <span className="text-secondary-foreground">共 {posts.length} 篇文章</span>

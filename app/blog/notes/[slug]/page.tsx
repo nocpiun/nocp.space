@@ -38,7 +38,7 @@ export default async function Note({
   const { data } = note;
 
   return (
-    <div className="page-padding flex flex-col gap-10">
+    <div className="flex flex-col gap-10 page-padding">
       <div className="mt-6 flex flex-col gap-12">
         <h1 className="text-4xl font-bold">{data.title}</h1>
         <div className="space-x-4 *:whitespace-nowrap *:inline-block">

@@ -27,7 +27,7 @@ export function CodeBlock({ children }: {
   return (
     <pre className="relative group/code-block">
       <Button
-        className="absolute top-0 right-0 cursor-pointer bg-transparent! text-muted-foreground opacity-0 group-hover/code-block:opacity-100 duration-100"
+        className="absolute top-0 right-0 bg-transparent! text-muted-foreground group-hover/code-block:opacity-100 opacity-0 duration-100 cursor-pointer"
         variant="ghost"
         size="icon"
         title="复制代码"

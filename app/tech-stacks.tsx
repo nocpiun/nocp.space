@@ -32,7 +32,7 @@ export function TechStacks() {
           <div className="pl-6">
             <SplitText
               text="A"
-              className="text-4xl font-semibold overflow-visible"
+              className="overflow-visible text-4xl font-semibold"
               delay={150}
               duration={1}
               ease="power3.out"

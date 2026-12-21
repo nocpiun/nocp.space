@@ -3,13 +3,13 @@ import { cn } from "@/lib/utils";
 
 export function Agent() {
   return (
-    <section className="flex justify-between max-md:flex-col">
+    <section className="flex max-md:flex-col justify-between">
       <div className="flex flex-col gap-2">
         <div className="mb-6">
-          <div className="inline-block px-1.5 py-1 font-semibold! bg-foreground text-background -translate-x-4 translate-y-3 -rotate-12">
+          <div className="px-1.5 py-1 inline-block bg-foreground text-background font-semibold! -translate-x-4 translate-y-3 -rotate-12">
             敬请期待
           </div>
-          <h2 className={cn("text-5xl *:font-semibold! space-x-2", robotoSlab.className)}>
+          <h2 className={cn("space-x-2 text-5xl *:font-semibold!", robotoSlab.className)}>
             <span className={cn("text-[#bb4d00] dark:text-[#cb6018]", googleSansCode.className)}>???</span>
             <span>Agent</span>
           </h2>

@@ -13,7 +13,7 @@ export default function Calcium() {
   const { theme } = useTheme();
 
   return (
-    <section className="2xl:mb-14 pt-16 max-md:pt-0 h-[500px] flex justify-between max-md:flex-col-reverse max-md:gap-10">
+    <section className="h-[500px] 2xl:mb-14 pt-16 max-md:pt-0 flex max-md:flex-col-reverse justify-between max-md:gap-10">
       <div className="flex-1 flex flex-col max-md:justify-center gap-10">
         <Link href="https://calcium.js.org" target="_blank">
           <h2 className="text-foreground text-3xl font-semibold">
@@ -31,13 +31,13 @@ export default function Calcium() {
           </p>
         </div>
       </div>
-      <div className="flex-2 max-md:flex-none max-md:h-fit [&>img]:rotate-x-6 [&>img]:rotate-y-12 [&>img]:rotate-z-6 relative max-md:[&>img]:transform-none">
+      <div className="flex-2 max-md:flex-none relative max-md:h-fit [&>img]:rotate-x-6 [&>img]:rotate-y-12 [&>img]:rotate-z-6 max-md:[&>img]:transform-none">
         <img
-          className="absolute max-md:static top-24 translate-x-9 max-md:translate-none shadow-xl"
+          className="absolute max-md:static top-24 shadow-xl translate-x-9 max-md:translate-none"
           src={theme === "dark" ? CalciumScreenshot1Dark.src : CalciumScreenshot1Light.src}
           alt="calcium-screenshot"/>
         <img
-          className="absolute max-md:static translate-x-36 shadow-lg -z-10 max-md:hidden"
+          className="absolute max-md:static max-md:hidden shadow-lg translate-x-36 -z-10"
           src={theme === "dark" ? CalciumScreenshot2Dark.src : CalciumScreenshot2Light.src}
           alt="calcium-screenshot"/>
       </div>

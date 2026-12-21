@@ -34,7 +34,7 @@ export default async function Sheet({
   if(!sheet) return <></>;
 
   return (
-    <div className="page-padding pt-24 flex flex-col gap-10" id="sheet-container">
+    <div className="pt-24 flex flex-col gap-10 page-padding" id="sheet-container">
       <div className="mt-6 flex flex-col gap-12">
         <h1 className="text-4xl font-bold">{sheet.name}</h1>
         <div className="space-x-6">

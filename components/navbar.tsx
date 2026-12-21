@@ -51,8 +51,8 @@ export function Navbar() {
     <NavigationMenu
       data-over-banner={overBanner || undefined}
       className={cn(
-        "z-20 nav-padding w-full max-w-none py-5 flex justify-between fixed",
-        "bg-gradient-to-b to-transparent transition-all ease-out duration-[250ms] overflow-hidden",
+        "fixed w-full max-w-none py-5 flex justify-between z-20 nav-padding",
+        "overflow-hidden to-transparent bg-gradient-to-b transition-all duration-[250ms] ease-out",
         "from-background",
         "data-[over-banner]:from-foreground dark:data-[over-banner]:from-background",
         "data-[over-banner]:text-white dark:data-[over-banner]:text-foreground"
@@ -68,7 +68,7 @@ export function Navbar() {
         ))}
       </NavigationMenuList>
 
-      <div className="flex gap-1 items-center max-sm:hidden">
+      <div className="flex max-sm:hidden items-center gap-1">
         <NavigationMenuList>
           {rightList.map(({ name, url, external }, i) => (
             <NavigationMenuItem key={i}>

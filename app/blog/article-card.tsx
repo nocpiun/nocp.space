@@ -11,10 +11,10 @@ export function ArticleCard({
   excerpt
 }: Post) {
   return (
-    <div className="border-b border-muted last:border-none pt-3 pb-5 flex flex-col gap-3">
-      <div className="flex justify-between items-start gap-4 max-sm:block">
+    <div className="pt-3 pb-5 border-b border-muted last:border-none flex flex-col gap-3">
+      <div className="max-sm:block flex justify-between items-start gap-4">
         <Button
-          className="text-xl font-semibold p-0 h-auto shrink min-w-0 whitespace-normal break-words text-left max-sm:inline-block"
+          className="min-w-0 h-auto p-0 max-sm:inline-block shrink text-xl text-left font-semibold whitespace-normal break-words"
           variant="link"
           asChild>
           <Link href={"/blog/"+ slug}>

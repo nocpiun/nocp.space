@@ -8,7 +8,7 @@ import Calcium from "./calcium";
 
 export default function Home() {
   return (
-    <div className="page-padding pb-10 flex flex-col gap-20 overflow-y-auto overflow-x-hidden [&_span]:font-light">
+    <div className="pb-10 flex flex-col gap-20 overflow-y-auto overflow-x-hidden [&_span]:font-light page-padding">
       {/* Header */}
       <Banner />
 

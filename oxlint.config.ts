@@ -5,6 +5,8 @@ export default nocpiun({
   stylistic: true,
   react: true,
   nextjs: true,
+  tailwind: true,
+  tailwindEntrypoint: "app/globals.css",
   env: {
     browser: true,
     builtin: true,

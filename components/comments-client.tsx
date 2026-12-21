@@ -75,7 +75,7 @@ function CommentEditor({ thread, userId, replyTo, editing, onClose, onPendingCha
 
   return (
     <form
-      className="min-w-0 flex-1 flex flex-col gap-4 max-sm:gap-2"
+      className="flex-1 min-w-0 flex flex-col gap-4 max-sm:gap-2"
       onSubmit={(event) => {
         event.preventDefault();
         handleSubmit();
@@ -90,7 +90,7 @@ function CommentEditor({ thread, userId, replyTo, editing, onClose, onPendingCha
         disabled={pending}
         value={content}
         onChange={(event) => setContent(event.target.value)}/>
-      <div className="flex flex-wrap justify-end gap-2 max-sm:items-center">
+      <div className="flex flex-wrap justify-end max-sm:items-center gap-2">
         <span className={cn(
           "mr-auto pl-2 text-sm tabular-nums text-secondary-foreground",
           "max-sm:min-w-[11ch] max-sm:pl-0 max-sm:text-xs",
@@ -148,10 +148,10 @@ function CommentItem({ comment, user }: {
             </AvatarFallback>
           </Avatar>
         </a>
-        {replies.length > 0 && <div className="w-1 flex-1 bg-muted max-sm:w-0.5"/>}
+        {replies.length > 0 && <div className="flex-1 w-1 max-sm:w-0.5 bg-muted"/>}
       </div>
 
-      <div className="min-w-0 flex-1 flex flex-col gap-2">
+      <div className="flex-1 min-w-0 flex flex-col gap-2">
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-y-0.5">
           <a
             href={`https://github.com/${comment.author.username}`}
@@ -179,7 +179,7 @@ function CommentItem({ comment, user }: {
               onClose={() => setAction(null)}/>
           )
           : (
-            <div className="comment-markdown wrap-anywhere font-light">
+            <div className="wrap-anywhere font-light comment-markdown">
               {mention}
               <MarkdownRenderer untrustedSource>{comment.content.slice(mention.length)}</MarkdownRenderer>
             </div>
@@ -187,7 +187,7 @@ function CommentItem({ comment, user }: {
         }
 
         <div className={cn(
-          "self-end flex gap-1 *:cursor-pointer max-sm:gap-0 max-sm:*:size-10",
+          "self-end flex gap-1 max-sm:gap-0 *:cursor-pointer max-sm:*:size-10",
           action === "edit" && "hidden"
         )}>
           <Button
@@ -273,8 +273,8 @@ export function CommentsClient({ thread, user, comments: initialComments }: {
 
   return (
     <div className="flex flex-col items-center gap-6 max-sm:gap-4">
-      <div className="w-full border-b pb-2 flex justify-between items-end gap-2 max-sm:items-center">
-        <span className="mb-1 text-sm max-sm:mb-0 max-sm:truncate">
+      <div className="w-full pb-2 border-b flex justify-between items-end max-sm:items-center gap-2">
+        <span className="mb-1 max-sm:mb-0 text-sm max-sm:truncate">
           {
             user
             ? <a href={`https://github.com/${user.username}`} target="_blank">@{user.username}</a>
@@ -287,7 +287,7 @@ export function CommentsClient({ thread, user, comments: initialComments }: {
             <Button
               variant="ghost"
               size="sm"
-              className="cursor-pointer max-sm:h-10"
+              className="max-sm:h-10 cursor-pointer"
               disabled={pending}
               onClick={() => logout({ allDevices: false }, { onSuccess: () => router.refresh() })}>
               <LogOut />

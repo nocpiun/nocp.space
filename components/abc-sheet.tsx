@@ -33,6 +33,6 @@ export function AbcSheet({
   return (
     <div
       id={id}
-      className="overflow-visible! h-fit! *:overflow-visible! **:font-normal **:h-72! [&_svg]:h-full mb-20"/>
+      className="h-fit! mb-20 overflow-visible! *:overflow-visible! **:font-normal **:h-72! [&_svg]:h-full"/>
   );
 }

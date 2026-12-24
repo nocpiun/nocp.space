@@ -12,23 +12,13 @@ export type LineRange = {
 
 function fitRangeOffset(range: LineRange, currentStart: number, visibleCount: number, maxOffset: number): number {
   let next = currentStart;
-  if(range.start < next) next = range.start;
-  else if(range.end >= next + visibleCount) next = range.end - visibleCount + 1;
+  if(range.start < next) {
+    next = range.start;
+  } else if(range.end >= next + visibleCount) {
+    next = range.end - visibleCount + 1;
+  }
   return Math.max(0, Math.min(next, maxOffset));
 }
-
-type ScrollPageProps = {
-  title: string
-  subtitle?: ReactNode
-  header?: readonly ReactNode[]
-  lines?: readonly ReactNode[]
-  textLines?: readonly string[]
-  maxHeight: number
-  keyboardActive: boolean
-  selectedIndex?: number
-  itemRanges?: readonly LineRange[]
-  onSelect?: (index: number) => void
-};
 
 export const ScrollPage = memo(function ScrollPage({
   title,
@@ -41,7 +31,18 @@ export const ScrollPage = memo(function ScrollPage({
   selectedIndex,
   itemRanges,
   onSelect,
-}: ScrollPageProps) {
+}: {
+  title: string
+  subtitle?: ReactNode
+  header?: readonly ReactNode[]
+  lines?: readonly ReactNode[]
+  textLines?: readonly string[]
+  maxHeight: number
+  keyboardActive: boolean
+  selectedIndex?: number
+  itemRanges?: readonly LineRange[]
+  onSelect?: (index: number) => void
+}) {
   const totalLines = textLines ? textLines.length : (lines?.length ?? 0);
   const headerHeight = header?.length ?? 0;
   const visibleCount = Math.min(totalLines, Math.max(1, maxHeight - 4 - headerHeight));

@@ -54,21 +54,19 @@ export function buildProjectEntries(data: ProjectsResponse): ProjectEntry[] {
   ];
 }
 
-type ProjectsPageProps = {
-  width: number
-  maxHeight: number
-  selectedIndex: number
-  keyboardActive: boolean
-  onSelect: (index: number) => void
-};
-
 export const ProjectsPage = memo(function ProjectsPage({
   width,
   maxHeight,
   selectedIndex,
   keyboardActive,
   onSelect,
-}: ProjectsPageProps) {
+}: {
+  width: number
+  maxHeight: number
+  selectedIndex: number
+  keyboardActive: boolean
+  onSelect: (index: number) => void
+}) {
   const { data, loading, error, reload } = useCliData<ProjectsResponse>(projectsApiPath);
   const showFullMeta = width >= 50;
 

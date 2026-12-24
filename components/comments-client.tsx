@@ -117,7 +117,7 @@ function CommentEditor({ thread, userId, replyTo, editing, onClose, onPendingCha
           </Button>
         </div>
       </div>
-      {error && !pending && <p>{getErrorMessage(error)}</p>}
+      {(error && !pending) && <p>{getErrorMessage(error)}</p>}
     </form>
   );
 }
@@ -234,7 +234,7 @@ function CommentItem({ comment, user }: {
           )}
         </div>
 
-        {user && action === "reply" && (
+        {(user && action === "reply") && (
           <CommentEditor
             thread={comment.thread}
             userId={user.id}
@@ -243,7 +243,7 @@ function CommentItem({ comment, user }: {
             onClose={() => setAction(null)}/>
         )}
 
-        {error && !pending && (
+        {(error && !pending) && (
           <ErrorCallout title="错误">{getErrorMessage(error)}</ErrorCallout>
         )}
 

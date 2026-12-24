@@ -7,21 +7,19 @@ import { ScrollPage } from "../components/scroll-page.js";
 import { renderMarkdownLines } from "../markdown/index.js";
 import { colors } from "../theme.js";
 
-type ArticlePageProps = {
-  kind: "blog" | "notes"
-  slug: string
-  width: number
-  maxHeight: number
-  keyboardActive: boolean
-};
-
 export const ArticlePage = memo(function ArticlePage({
   kind,
   slug,
   width,
   maxHeight,
   keyboardActive,
-}: ArticlePageProps) {
+}: {
+  kind: "blog" | "notes"
+  slug: string
+  width: number
+  maxHeight: number
+  keyboardActive: boolean
+}) {
   const apiPath = `/api/cli/${kind === "blog" ? "posts" : "notes"}/${encodeURIComponent(slug)}`;
   const { data: entry, loading, error, reload } = useCliData<ArticleDetail>(apiPath);
 

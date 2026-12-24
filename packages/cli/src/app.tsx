@@ -122,8 +122,9 @@ export function App({
 
   useInput((input, key) => {
     if(key.escape) {
-      if(commandMenuOpen) setCommandMenuOpen(false);
-      else goBack();
+      commandMenuOpen
+      ? setCommandMenuOpen(false)
+      : goBack();
       return;
     }
 
@@ -177,8 +178,11 @@ export function App({
       const index = (selection.index + (key.upArrow ? -1 : 1) + count) % count;
       let start = selection.start;
       // Scroll at the second or penultimate visible item, leaving room ahead.
-      if(index <= start + 1) start = index - 2;
-      else if(index >= start + maxVisibleCommands - 2) start = index - maxVisibleCommands + 3;
+      if(index <= start + 1) {
+        start = index - 2;
+      } else if(index >= start + maxVisibleCommands - 2) {
+        start = index - maxVisibleCommands + 3;
+      }
       start = Math.max(0, Math.min(start, count - maxVisibleCommands));
       setSelection({ index, start });
     }

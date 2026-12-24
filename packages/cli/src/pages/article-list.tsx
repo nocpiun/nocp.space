@@ -9,16 +9,6 @@ import { colors } from "../theme.js";
 export const postsApiPath = "/api/cli/posts";
 export const notesApiPath = "/api/cli/notes";
 
-type ArticleListPageProps = {
-  kind: "blog" | "notes"
-  title: string
-  width: number
-  maxHeight: number
-  selectedIndex: number
-  keyboardActive: boolean
-  onSelect: (index: number) => void
-};
-
 export const ArticleListPage = memo(function ArticleListPage({
   kind,
   title,
@@ -27,7 +17,15 @@ export const ArticleListPage = memo(function ArticleListPage({
   selectedIndex,
   keyboardActive,
   onSelect,
-}: ArticleListPageProps) {
+}: {
+  kind: "blog" | "notes"
+  title: string
+  width: number
+  maxHeight: number
+  selectedIndex: number
+  keyboardActive: boolean
+  onSelect: (index: number) => void
+}) {
   const apiPath = kind === "blog" ? postsApiPath : notesApiPath;
   const { data, loading, error, reload } = useCliData<BlogListResponse | ArticleSummary[]>(apiPath);
   const showTags = width >= 54;

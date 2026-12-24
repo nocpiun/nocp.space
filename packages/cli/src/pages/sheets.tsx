@@ -13,21 +13,19 @@ export function sheetUrl(src: string): string {
   return `${siteUrl}/sheets/${src}`;
 }
 
-type SheetsPageProps = {
-  width: number
-  maxHeight: number
-  selectedIndex: number
-  keyboardActive: boolean
-  onSelect: (index: number) => void
-};
-
 export const SheetsPage = memo(function SheetsPage({
   width,
   maxHeight,
   selectedIndex,
   keyboardActive,
   onSelect,
-}: SheetsPageProps) {
+}: {
+  width: number
+  maxHeight: number
+  selectedIndex: number
+  keyboardActive: boolean
+  onSelect: (index: number) => void
+}) {
   const { data: sheets, loading, error, reload } = useCliData<SheetItem[]>(sheetsApiPath);
   const wide = width >= 58;
 

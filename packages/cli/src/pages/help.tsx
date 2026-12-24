@@ -41,14 +41,12 @@ function HelpRow({ line }: { line?: HelpLine }) {
   );
 }
 
-type HelpPageProps = {
+export const HelpPage = memo(function HelpPage({ commands, width, maxHeight, keyboardActive }: {
   commands: readonly Command[]
   width: number
   maxHeight: number
   keyboardActive: boolean
-};
-
-export const HelpPage = memo(function HelpPage({ commands, width, maxHeight, keyboardActive }: HelpPageProps) {
+}) {
   const wide = width >= 64;
   const lines = useMemo(() => {
     const commandLines: HelpLine[] = [

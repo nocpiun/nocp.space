@@ -29,17 +29,15 @@ const qrInnerWidth = donateQrRows[0].length + qrInnerPaddingX * 2;
 const qrHorizontalLine = "─".repeat(qrInnerWidth);
 const qrSidePad = " ".repeat(qrInnerPaddingX);
 
-type DonatePageProps = {
-  width: number
-  maxHeight: number
-  keyboardActive: boolean
-};
-
 export const DonatePage = memo(function DonatePage({
   width,
   maxHeight,
   keyboardActive,
-}: DonatePageProps) {
+}: {
+  width: number
+  maxHeight: number
+  keyboardActive: boolean
+}) {
   const lines = useMemo(() => {
     const introTexts = (
       width >= 68

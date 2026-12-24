@@ -9,7 +9,9 @@ function readFence(line: string) {
   // Consume each blockquote prefix once, including its optional space.
   while(start < line.length) {
     const indent = start;
-    while(start - indent < 3 && line[start] === " ") start++;
+    while(start - indent < 3 && line[start] === " ") {
+      start++;
+    }
 
     if(line[start] !== ">") break;
     start++;
@@ -20,7 +22,9 @@ function readFence(line: string) {
   if(marker !== "`" && marker !== "~") return;
 
   let end = start;
-  while(line[end] === marker) end++;
+  while(line[end] === marker) {
+    end++;
+  }
   if(end - start < 3) return;
 
   return {
@@ -76,7 +80,9 @@ function findCodeRanges(content: string) {
 
       // Backslashes only escape opening delimiters outside a code span.
       let before = run.index;
-      while(line[before - 1] === "\\") before--;
+      while(line[before - 1] === "\\") {
+        before--;
+      }
 
       if((run.index - before) % 2 === 1) {
         backticks.delete(length);

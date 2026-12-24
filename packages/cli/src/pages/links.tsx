@@ -61,21 +61,19 @@ function SiteInfoRow({
   );
 }
 
-type LinksPageProps = {
-  width: number
-  maxHeight: number
-  selectedIndex: number
-  keyboardActive: boolean
-  onSelect: (index: number) => void
-};
-
 export const LinksPage = memo(function LinksPage({
   width,
   maxHeight,
   selectedIndex,
   keyboardActive,
   onSelect,
-}: LinksPageProps) {
+}: {
+  width: number
+  maxHeight: number
+  selectedIndex: number
+  keyboardActive: boolean
+  onSelect: (index: number) => void
+}) {
   const { data: links, loading, error, reload } = useCliData<FriendLink[]>(linksApiPath);
   const wide = width >= 64;
   const hostWidth = width >= 78 ? 20 : 16;

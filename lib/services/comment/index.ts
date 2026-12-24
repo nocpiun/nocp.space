@@ -88,7 +88,9 @@ export async function getCommentCounts(threads: string[]): Promise<Record<string
   const results = await commentDb.countCommentsByThread(keys);
   const counts = Object.fromEntries(keys.map((key) => [key, 0]));
 
-  for(const row of results) counts[row.thread] = row.total;
+  for(const row of results) {
+    counts[row.thread] = row.total;
+  }
 
   return counts;
 }

@@ -123,8 +123,11 @@ export function highlightCodeBlock(code: string, rawLang: string): HighlightedLi
 
     let backgroundColor: string | undefined;
     if(lang === "diff") {
-      if(rawLine.startsWith("+") && !rawLine.startsWith("+++")) backgroundColor = diffAddedBg;
-      else if(rawLine.startsWith("-") && !rawLine.startsWith("---")) backgroundColor = diffRemovedBg;
+      if(rawLine.startsWith("+") && !rawLine.startsWith("+++")) {
+        backgroundColor = diffAddedBg;
+      } else if(rawLine.startsWith("-") && !rawLine.startsWith("---")) {
+        backgroundColor = diffRemovedBg;
+      }
     }
 
     return { tokens, backgroundColor };

@@ -13,15 +13,13 @@ const logo = [
 
 const logoWidth = Math.max(...logo.split("\n").map((line) => line.length));
 
-type HomePageProps = {
+export const HomePage = memo(function HomePage({ columns, rows, width, selectedLink, linkMessage }: {
   columns: number
   rows: number
   width: number
   selectedLink: number
   linkMessage: string
-};
-
-export const HomePage = memo(function HomePage({ columns, rows, width, selectedLink, linkMessage }: HomePageProps) {
+}) {
   const compact = rows < 34 || columns < 62;
   const sideBySide = rows < 34 && columns >= 78;
   const smallLogo = !sideBySide && rows < 26 && columns < 62;

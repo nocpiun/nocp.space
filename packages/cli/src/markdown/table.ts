@@ -137,7 +137,9 @@ export function renderTableBlock(
       const joined: InlineSpan[] = [];
       for(let c = 0; c < row.length; c++) {
         if(c > 0) pushInlineSpan(joined, { text: " | ", color: colors.muted });
-        for(const span of row[c]) pushInlineSpan(joined, span);
+        for(const span of row[c]) {
+          pushInlineSpan(joined, span);
+        }
       }
       pushWrappedSpans(lines, joined, width, defaultColor, {
         prefix: `${prefix}│ `,

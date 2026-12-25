@@ -37,6 +37,7 @@ export function GET() {
     .replace("{0}", siteName)
     .replace("{1}", siteDescription)
     .replace("{2}", githubAccount)
+    .replace("{LAST_UPDATE}", __SITE_LAST_UPDATE__)
     .replace("{POSTS}", formatPostList(posts))
     .replace("{NOTES}", formatNoteList(notes));
 

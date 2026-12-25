@@ -27,3 +27,7 @@ nocp.space是Norcleeh的个人网站，网站主要存有以下内容：
 ## 笔记
 
 {NOTES}
+
+---
+
+Last update: {LAST_UPDATE}

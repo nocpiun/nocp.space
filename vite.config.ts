@@ -7,6 +7,8 @@ import vinext from "vinext";
 import { defineConfig, type Plugin } from "vite";
 import svgr from "vite-plugin-svgr";
 
+const buildDate = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Shanghai" });
+
 function rawTextImports(): Plugin {
   return {
     name: "raw-text-imports",
@@ -25,6 +27,9 @@ function rawTextImports(): Plugin {
 }
 
 export default defineConfig({
+  define: {
+    __SITE_LAST_UPDATE__: JSON.stringify(buildDate),
+  },
   ssr: {
     noExternal: ["@nocp/shared"],
   },

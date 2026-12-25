@@ -2,6 +2,8 @@
 /// <reference types="vite/client" />
 /// <reference types="vite-plugin-svgr/client" />
 
+declare const __SITE_LAST_UPDATE__: string;
+
 declare module "highlightjs-abc" {
   import type { Language } from "highlight.js";
 

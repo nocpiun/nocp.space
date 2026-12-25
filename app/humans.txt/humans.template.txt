@@ -11,7 +11,7 @@
   Lucide: https://lucide.dev
 
 /* SITE */
-  Last update: {0}
+  Last update: {LAST_UPDATE}
   Language: Chinese
   Doctype: HTML5
   IDE: VSCode

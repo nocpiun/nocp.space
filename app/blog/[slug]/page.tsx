@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { Bot } from "lucide-react";
 import { getArticle } from "@/lib/blog";
 import { postMetadata } from "@/lib/metadata";
@@ -15,8 +16,9 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const article = getArticle(slug);
+  if(!article) notFound();
 
-  return article ? postMetadata(article.data, article.content.trim().split(/\r?\n/, 1)[0]) : {};
+  return postMetadata(article.data, article.content.trim().split(/\r?\n/, 1)[0]);
 }
 
 export default async function Article({
@@ -27,10 +29,7 @@ export default async function Article({
   const { slug } = await params;
   const article = getArticle(slug);
 
-  if(!article) {
-    /** @todo */
-    return <div></div>;
-  }
+  if(!article) notFound();
 
   const { data } = article;
 

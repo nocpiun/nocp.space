@@ -1,6 +1,13 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { siteName } from "@nocp/shared";
 import { Page } from "@/components/page";
 import { SheetsTable } from "./sheets-table";
+
+export const metadata: Metadata = {
+  title: `曲谱 - ${siteName}`,
+  description: "一些曲谱。"
+};
 
 export default function Sheets() {
   return (

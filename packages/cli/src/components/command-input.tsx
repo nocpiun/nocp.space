@@ -46,14 +46,26 @@ export function CommandInput({
   const [offset, setOffset] = useState(() => Array.from(value).length);
   const [scroll, setScroll] = useState(() => {
     const initial = Array.from(value);
-    return fitScroll(initial, initial.length, 0, maxWidth, interactive);
+    return fitScroll(
+      initial,
+      initial.length,
+      0,
+      maxWidth,
+      interactive
+    );
   });
   const characters = Array.from(value);
   const cursor = Math.min(offset, characters.length);
 
   function updateCursor(nextChars: string[], nextCursor: number) {
     setOffset(nextCursor);
-    setScroll(fitScroll(nextChars, nextCursor, scroll, maxWidth, interactive));
+    setScroll(fitScroll(
+      nextChars,
+      nextCursor,
+      scroll,
+      maxWidth,
+      interactive
+    ));
   }
 
   useInput((input, key) => {
@@ -100,7 +112,17 @@ export function CommandInput({
   }, { isActive: interactive });
 
   const displayed = Array.from(value || placeholder);
-  const viewStart = value ? fitScroll(displayed, cursor, scroll, maxWidth, interactive) : 0;
+  const viewStart = (
+    value
+    ? fitScroll(
+      displayed,
+      cursor,
+      scroll,
+      maxWidth,
+      interactive
+    )
+    : 0
+  );
   let viewEnd = viewStart;
   let used = 0;
   while(viewEnd < displayed.length) {

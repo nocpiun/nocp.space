@@ -147,7 +147,14 @@ function renderBlockNodes(
           }
         }
         if(node.children.length === 1 && node.children[0].type === "inlineMath") {
-          renderMathLines(lines, node.children[0].value, width, prefix, prefixColor, options?.italic);
+          renderMathLines(
+            lines,
+            node.children[0].value,
+            width,
+            prefix,
+            prefixColor,
+            options?.italic
+          );
           break;
         }
         const spans = collectPhrasingSpans(node.children, definitions, {
@@ -163,7 +170,14 @@ function renderBlockNodes(
       }
       case "math": {
         ensureBlockGap();
-        renderMathLines(lines, node.value, width, prefix, prefixColor, options?.italic);
+        renderMathLines(
+          lines,
+          node.value,
+          width,
+          prefix,
+          prefixColor,
+          options?.italic
+        );
         break;
       }
       case "code": {
@@ -250,7 +264,15 @@ function renderBlockNodes(
             })
           ))
         ));
-        renderTableBlock(lines, rows, width, defaultColor, true, prefix, prefixColor);
+        renderTableBlock(
+          lines,
+          rows,
+          width,
+          defaultColor,
+          true,
+          prefix,
+          prefixColor
+        );
         break;
       }
       case "html": {
@@ -258,7 +280,15 @@ function renderBlockNodes(
         if(/^<table[\s>]/i.test(trimmed)) {
           ensureBlockGap();
           const { rows, hasHeader } = parseHtmlTable(trimmed);
-          renderTableBlock(lines, rows, width, defaultColor, hasHeader, prefix, prefixColor);
+          renderTableBlock(
+            lines,
+            rows,
+            width,
+            defaultColor,
+            hasHeader,
+            prefix,
+            prefixColor
+          );
         } else {
           const plainLines = htmlToPlainLines(trimmed);
           if(plainLines.length > 0) {

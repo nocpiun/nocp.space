@@ -7,7 +7,7 @@ export default defineConfig(({ mode }) => {
   ) {
     throw new Error("Missing D1_DATABASE_ID.");
   }
-  
+
   return {
     worker: defineWorker({
       name: "nocp-space",

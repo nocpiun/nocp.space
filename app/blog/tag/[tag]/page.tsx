@@ -9,10 +9,12 @@ export async function generateMetadata({
   params: Promise<{ tag: string }>
 }): Promise<Metadata> {
   const { tag } = await params;
+  const name = decodeURIComponent(tag);
 
   return {
-    title: `${blogName} - #${decodeURIComponent(tag)}`,
-    keywords: [...siteKeywords, decodeURIComponent(tag)],
+    title: `${blogName} - #${name}`,
+    description: `浏览 ${blogName} 中与\"${name}\"相关的文章。`,
+    keywords: [...siteKeywords, name],
   };
 }
 

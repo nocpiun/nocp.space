@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { siteName, siteDescription, siteKeywords } from "@nocp/shared";
+import { siteName, siteDescription, siteKeywords, siteUrl } from "@nocp/shared";
+import { siteOpenGraph } from "@/lib/metadata";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
@@ -10,9 +11,13 @@ import "./globals.css";
 import { googleSansCode, notoSansSC, notoSerifSC } from "@/lib/fonts";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  alternates: { canonical: "./" },
+  openGraph: siteOpenGraph,
+  twitter: { card: "summary_large_image", site: "@norcleeh" },
   title: siteName,
   description: siteDescription,
-  authors: [{ name: "NriotHrreion", url: "https://nocp.space" }],
+  authors: [{ name: "NriotHrreion", url: siteUrl }],
   keywords: siteKeywords,
   icons: "/static/icon.png"
 };

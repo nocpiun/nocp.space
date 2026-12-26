@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { blogName, siteKeywords } from "@nocp/shared";
+import { postMetadata } from "@/lib/metadata";
 import { getNote } from "@/lib/notes";
 import { formatDate } from "@/lib/utils";
 import { Comments } from "@/components/comments";
@@ -16,10 +16,7 @@ export async function generateMetadata({
 
   if(!note) return {};
 
-  return {
-    title: `${blogName} - ${note.data.title}`,
-    keywords: [...siteKeywords, ...note.data.tags],
-  };
+  return postMetadata(note.data, `${note.data.author} 的学习笔记 - ${note.data.tags.join("、")}`);
 }
 
 export default async function Note({

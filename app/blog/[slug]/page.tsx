@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Bot } from "lucide-react";
-import { blogName, siteKeywords } from "@nocp/shared";
 import { getArticle } from "@/lib/blog";
+import { postMetadata } from "@/lib/metadata";
 import { formatDate } from "@/lib/utils";
 import { Comments } from "@/components/comments";
 import { ArticleMarkdown } from "@/components/article-markdown";
@@ -16,13 +16,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const article = getArticle(slug);
 
-  if(!article) return {};
-
-  return {
-    title: `${blogName} - ${article.data.title}`,
-    description: article.data.excerpt,
-    keywords: [...siteKeywords, ...article.data.tags],
-  };
+  return article ? postMetadata(article.data, article.content.trim().split(/\r?\n/, 1)[0]) : {};
 }
 
 export default async function Article({

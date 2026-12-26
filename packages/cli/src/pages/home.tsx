@@ -13,7 +13,13 @@ const logo = [
 
 const logoWidth = Math.max(...logo.split("\n").map((line) => line.length));
 
-export const HomePage = memo(function HomePage({ columns, rows, width, selectedLink, linkMessage }: {
+export const HomePage = memo(function HomePage({
+  columns,
+  rows,
+  width,
+  selectedLink,
+  linkMessage
+}: {
   columns: number
   rows: number
   width: number

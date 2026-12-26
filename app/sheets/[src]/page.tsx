@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { blogName, siteKeywords } from "@nocp/shared";
+import { siteKeywords, siteName } from "@nocp/shared";
 import { getSheet } from "@/lib/sheets";
 import { AbcSheet } from "@/components/abc-sheet";
 import { PrintSheetButton } from "./print-sheet-button";
@@ -17,7 +17,8 @@ export async function generateMetadata({
   if(!sheet) return {};
 
   return {
-    title: `${blogName} - ${sheet.name}`,
+    title: `${sheet.name} 吉他谱 - ${siteName}`,
+    description: `${sheet.author}，${sheet.tune} 调，变调夹 ${sheet.capo} 品。可在线查看和打印吉他谱。`,
     keywords: [...siteKeywords, sheet.name, sheet.author, "吉他", "吉他谱", "曲谱", "扒谱"],
   };
 }

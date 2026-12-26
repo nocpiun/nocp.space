@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { blogName, blogDescription } from "@nocp/shared";
+import { blogOpenGraph } from "@/lib/metadata";
 
 import "katex/dist/katex.min.css";
 import "./github-dark.css";
@@ -12,6 +13,7 @@ import BlogBanner from "@/assets/images/blog-banner.jpg";
 import { BlogNavWatcher } from "@/components/blog-nav-watcher";
 
 export const metadata: Metadata = {
+  openGraph: blogOpenGraph,
   title: blogName,
   description: blogDescription
 };

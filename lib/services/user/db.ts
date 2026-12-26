@@ -7,8 +7,7 @@ export function getUserById(id: number): Promise<UserRecord | null> {
   return query("getUserById", (db) => db
     .prepare(`SELECT ${userFields} FROM users WHERE id = ?`)
     .bind(id)
-    .first<UserRecord>()
-  );
+    .first<UserRecord>());
 }
 
 // Sync the GitHub profile at sign-in while preserving the ban status and session version.
@@ -25,16 +24,14 @@ export function saveProfile(profile: UserProfile): Promise<UserRecord | null> {
       RETURNING ${userFields}
     `)
     .bind(profile.id, profile.username, profile.nickname, profile.avatarUrl)
-    .first<UserRecord>()
-  );
+    .first<UserRecord>());
 }
 
 export async function incrementSessionVersion(id: number) {
   await query("incrementSessionVersion", (db) => db
     .prepare("UPDATE users SET session_version = session_version + 1 WHERE id = ?")
     .bind(id)
-    .run()
-  );
+    .run());
 }
 
 export async function updateBanStatus(id: number, banned: boolean): Promise<boolean> {
@@ -48,8 +45,7 @@ export async function updateBanStatus(id: number, banned: boolean): Promise<bool
       RETURNING id
     `)
     .bind(Number(banned), id)
-    .first<number>("id")
-  );
+    .first<number>("id"));
 
   return updatedId !== null;
 }

@@ -25,12 +25,12 @@ export function Banner() {
           ease="power3.out"
           splitType="words"
           onLetterAnimationComplete={() => {}}/>
-        
+
         <img
           className="w-40 h-40 mt-10 rounded-full max-md:block hidden shadow-xl"
           src={Avatar.src}
           alt="avatar"/>
-        
+
         <span className="mt-10 text-lg max-md:text-center *:leading-9">
           我是一个热爱代码、开源、音乐和Minecraft的学生，<br />
           很高兴能见到你！👋

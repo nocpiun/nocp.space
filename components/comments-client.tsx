@@ -3,7 +3,14 @@
 import type { Comment, User } from "@/lib/services/dto";
 import { useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { Github, Heart, LogOut, Pen, Reply, Trash } from "lucide-react";
+import {
+  Github,
+  Heart,
+  LogOut,
+  Pen,
+  Reply,
+  Trash
+} from "lucide-react";
 import {
   getErrorMessage,
   getGitHubLoginUrl,
@@ -28,7 +35,14 @@ const dateFormat = new Intl.DateTimeFormat("zh-CN", {
   timeZone: "Asia/Shanghai"
 });
 
-function CommentEditor({ thread, userId, replyTo, editing, onClose, onPendingChange }: {
+function CommentEditor({
+  thread,
+  userId,
+  replyTo,
+  editing,
+  onClose,
+  onPendingChange
+}: {
   thread: string
   userId: number
   replyTo?: Comment
@@ -307,7 +321,7 @@ export function CommentsClient({ thread, user, comments: initialComments }: {
           )
         }
       </div>
-      
+
       {user && (
         <div className="w-full flex gap-4 max-sm:gap-2">
           <a href={`https://github.com/${user.username}`} target="_blank">

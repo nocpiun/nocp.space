@@ -1,4 +1,11 @@
+import type { Metadata } from "next";
+import { siteName } from "@nocp/shared";
 import { Page } from "@/components/page";
+
+export const metadata: Metadata = {
+  title: `打赏 - ${siteName}`,
+  description: "打赏我。"
+};
 
 export default function Donate() {
   return (

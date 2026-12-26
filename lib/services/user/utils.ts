@@ -8,5 +8,11 @@ export function isAdmin(id: number) {
 
 // Only expose public fields. Keep the session version and ban status private.
 export function toPublicUser({ id, username, nickname, avatarUrl }: UserProfile): User {
-  return { id, username, nickname, avatarUrl, isAdmin: isAdmin(id) };
+  return {
+    id,
+    username,
+    nickname,
+    avatarUrl,
+    isAdmin: isAdmin(id)
+  };
 }

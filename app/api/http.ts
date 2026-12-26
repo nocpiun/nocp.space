@@ -1,6 +1,11 @@
 import type { ApiError } from "@/lib/services/dto";
 import {
-  BindingError, forbidden, invalidParams, payloadTooLarge, ServiceError, unsupportedMediaType
+  BindingError,
+  forbidden,
+  invalidParams,
+  payloadTooLarge,
+  ServiceError,
+  unsupportedMediaType
 } from "@/lib/services/errors";
 import { checkIpLimit } from "@/lib/services/rate-limit";
 

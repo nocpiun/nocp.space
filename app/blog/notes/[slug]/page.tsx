@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { blogName, siteKeywords } from "@nocp/shared";
+import { notFound } from "next/navigation";
+import { postMetadata } from "@/lib/metadata";
 import { getNote } from "@/lib/notes";
 import { formatDate } from "@/lib/utils";
 import { Comments } from "@/components/comments";
@@ -13,13 +14,9 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const note = getNote(slug);
+  if(!note) notFound();
 
-  if(!note) return {};
-
-  return {
-    title: `${blogName} - ${note.data.title}`,
-    keywords: [...siteKeywords, ...note.data.tags],
-  };
+  return postMetadata(note.data, `${note.data.author} 的学习笔记 - ${note.data.tags.join("、")}`);
 }
 
 export default async function Note({
@@ -30,10 +27,7 @@ export default async function Note({
   const { slug } = await params;
   const note = getNote(slug);
 
-  if(!note) {
-    /** @todo */
-    return <div></div>;
-  }
+  if(!note) notFound();
 
   const { data } = note;
 

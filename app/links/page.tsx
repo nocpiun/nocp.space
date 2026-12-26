@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { TramFront } from "lucide-react";
 import {
@@ -14,6 +15,11 @@ import { LinkCard } from "./link-card";
 import { Button } from "@/components/ui/button";
 
 import links from "@/data/info/links.json";
+
+export const metadata: Metadata = {
+  title: `友情链接 - ${siteName}`,
+  description: "一些友链。"
+};
 
 export default function Links() {
   return (

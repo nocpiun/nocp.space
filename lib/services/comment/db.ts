@@ -1,4 +1,10 @@
-import type { CommentQueryWithViewer, CommentRow, CountRow, ReplyTargetRow, ThreadCountRow } from "./types";
+import type {
+  CommentQueryWithViewer,
+  CommentRow,
+  CountRow,
+  ReplyTargetRow,
+  ThreadCountRow
+} from "./types";
 import { query } from "../db";
 
 // The first parameter is the viewer ID, or null for anonymous requests.
@@ -20,8 +26,7 @@ export function findComment(id: number, userId?: number) {
   return query("findComment", (db) => db
     .prepare(`${selectComments} WHERE c.id = ?`)
     .bind(userId ?? null, id)
-    .first<CommentRow>()
-  );
+    .first<CommentRow>());
 }
 
 export function findAuthorId(id: number) {
@@ -30,8 +35,7 @@ export function findAuthorId(id: number) {
       SELECT user_id FROM comments WHERE id = ?
     `)
     .bind(id)
-    .first<number>("user_id")
-  );
+    .first<number>("user_id"));
 }
 
 export async function listComments({ thread, parentId, userId }: CommentQueryWithViewer) {
@@ -71,8 +75,7 @@ export async function countCommentsByThread(threads: string[]) {
       GROUP BY thread
     `)
     .bind(...threads)
-    .all<ThreadCountRow>()
-  );
+    .all<ThreadCountRow>());
 
   return results;
 }
@@ -85,8 +88,7 @@ export function findReplyTarget(thread: string, id: number) {
       WHERE c.thread = ? AND c.id = ?
     `)
     .bind(thread, id)
-    .first<ReplyTargetRow>()
-  );
+    .first<ReplyTargetRow>());
 }
 
 // Comment mutations
@@ -106,8 +108,7 @@ export function insertComment(thread: string, userId: number, content: string, t
       RETURNING id, created_at
     `)
     .bind(thread, userId, content, targetId)
-    .first<Pick<CommentRow, "id" | "created_at">>()
-  );
+    .first<Pick<CommentRow, "id" | "created_at">>());
 }
 
 export function updateContent(id: number, userId: number, content: string) {
@@ -119,8 +120,7 @@ export function updateContent(id: number, userId: number, content: string) {
       RETURNING id
     `)
     .bind(content, id, userId)
-    .first<number>("id")
-  );
+    .first<number>("id"));
 }
 
 export function deleteComment(id: number) {
@@ -128,8 +128,7 @@ export function deleteComment(id: number) {
   return query("deleteComment", (db) => db
     .prepare("DELETE FROM comments WHERE id = ? RETURNING id")
     .bind(id)
-    .first<number>("id")
-  );
+    .first<number>("id"));
 }
 
 export async function updateLike(userId: number, id: number, liked: boolean) {

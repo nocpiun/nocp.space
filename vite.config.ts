@@ -6,6 +6,7 @@ import tailwindcss from "@tailwindcss/vite";
 import vinext from "vinext";
 import { defineConfig, type Plugin } from "vite";
 import svgr from "vite-plugin-svgr";
+import { ogFonts } from "./plugins/og-fonts.ts";
 
 const buildDate = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Shanghai" });
 
@@ -35,6 +36,7 @@ export default defineConfig({
   },
   plugins: [
     rawTextImports(),
+    ogFonts(),
     svgr(),
     tailwindcss(),
     vinext(),

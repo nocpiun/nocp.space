@@ -409,7 +409,7 @@ const dark2026TokenColors = [
 /**
  * Built from microsoft/vscode extensions/theme-defaults/themes/2026-dark.json
  * extending dark_modern -> dark_plus.
- * 
+ *
  * @see https://github.com/microsoft/vscode/blob/36e8c0289a5f29eae15a933263220d9895302ff6/extensions/theme-defaults/themes/2026-dark.json
  */
 export const dark2026Theme = {

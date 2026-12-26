@@ -167,7 +167,13 @@ export function wrapHighlightedLine(line: HighlightedLine, maxWidth: number): Hi
         currentWidth = 0;
       }
       const current = wrapped[wrapped.length - 1];
-      pushToken(current.tokens, ch, token.color, Boolean(token.italic), Boolean(token.bold));
+      pushToken(
+        current.tokens,
+        ch,
+        token.color,
+        Boolean(token.italic),
+        Boolean(token.bold)
+      );
       currentWidth += w;
     }
   }

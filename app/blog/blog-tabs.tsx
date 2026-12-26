@@ -30,7 +30,7 @@ export function BlogTabs({ posts, notes }: {
         setActiveTab(newHash);
       }
     };
-    
+
     window.addEventListener("hashchange", handleHashChange);
     return () => window.removeEventListener("hashchange", handleHashChange);
   }, []);
